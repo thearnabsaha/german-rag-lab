@@ -1,0 +1,386 @@
+[
+ {
+  "qid": "q00",
+  "question": "Von wem wurde der Begriff Blue Card geprägt?",
+  "reference_answer": "Vom Think Tank Bruegel.",
+  "evidence": "Think Tank Bruegel",
+  "gold_chunk_id": "0",
+  "gold_doc": "Blaue Karte EU"
+ },
+ {
+  "qid": "q01",
+  "question": "Für wie viele Jahre ist die Blaue Karte EU befristet?",
+  "reference_answer": "Auf ein bis vier Jahre.",
+  "evidence": "ein bis vier Jahre befristet",
+  "gold_chunk_id": "3",
+  "gold_doc": "Blaue Karte EU"
+ },
+ {
+  "qid": "q02",
+  "question": "Bis wann musste die Blue-Card-Richtlinie in allen EU-Staaten umgesetzt sein?",
+  "reference_answer": "Bis zum 19. Juni 2011.",
+  "evidence": "19. Juni 2011",
+  "gold_chunk_id": "3",
+  "gold_doc": "Blaue Karte EU"
+ },
+ {
+  "qid": "q03",
+  "question": "Wann trat die Reform der Blauen Karte EU in Kraft?",
+  "reference_answer": "Im November 2023.",
+  "evidence": "im November 2023 in Kraft",
+  "gold_chunk_id": "3",
+  "gold_doc": "Blaue Karte EU"
+ },
+ {
+  "qid": "q04",
+  "question": "Seit wann gilt das Aufenthaltsgesetz, auf dem die Niederlassungserlaubnis beruht?",
+  "reference_answer": "Seit dem 1. Januar 2005.",
+  "evidence": "1. Januar 2005",
+  "gold_chunk_id": "15",
+  "gold_doc": "Niederlassungserlaubnis"
+ },
+ {
+  "qid": "q05",
+  "question": "Wie viele Monate Rentenbeiträge sind grundsätzlich für eine Niederlassungserlaubnis nachzuweisen?",
+  "reference_answer": "Mindestens 60 Monate Pflicht- oder freiwillige Beiträge.",
+  "evidence": "60 Monaten Pflichtbeiträgen",
+  "gold_chunk_id": "18",
+  "gold_doc": "Niederlassungserlaubnis"
+ },
+ {
+  "qid": "q06",
+  "question": "Wie lange muss man grundsätzlich eine Aufenthaltserlaubnis besitzen, um eine Niederlassungserlaubnis zu bekommen?",
+  "reference_answer": "Fünf Jahre.",
+  "evidence": "fünfjährige Besitz einer Aufenthaltserlaubnis",
+  "gold_chunk_id": "18",
+  "gold_doc": "Niederlassungserlaubnis"
+ },
+ {
+  "qid": "q07",
+  "question": "Welches Wort verwendete der westdeutsche Gesetzgeber bis 1990 statt Visum?",
+  "reference_answer": "Sichtvermerk.",
+  "evidence": "Sichtvermerk",
+  "gold_chunk_id": "26",
+  "gold_doc": "Visum"
+ },
+ {
+  "qid": "q08",
+  "question": "Wie nennt man ein Visum zur Durchreise durch die Transitzonen von Flughäfen?",
+  "reference_answer": "Flughafentransitvisum.",
+  "evidence": "Flughafentransitvisum",
+  "gold_chunk_id": "29",
+  "gold_doc": "Visum"
+ },
+ {
+  "qid": "q09",
+  "question": "Welche Stelle erteilt in der Regel Einreisevisa?",
+  "reference_answer": "Meist ein Konsulat bzw. die Konsularabteilung einer Botschaft.",
+  "evidence": "Konsularabteilung einer Botschaft",
+  "gold_chunk_id": "29",
+  "gold_doc": "Visum"
+ },
+ {
+  "qid": "q10",
+  "question": "Wie heißen die Einwohnermeldeämter in der Schweiz?",
+  "reference_answer": "Einwohnerkontrolle oder Personenmeldeamt.",
+  "evidence": "Einwohnerkontrolle",
+  "gold_chunk_id": "42",
+  "gold_doc": "Einwohnermeldeamt"
+ },
+ {
+  "qid": "q11",
+  "question": "Wer gilt als Erfinder der Meldeämter in Berlin?",
+  "reference_answer": "Der Regierungsbauinspektor Salomo Sachs.",
+  "evidence": "Salomo Sachs",
+  "gold_chunk_id": "42",
+  "gold_doc": "Einwohnermeldeamt"
+ },
+ {
+  "qid": "q12",
+  "question": "Wie viele Stellen hat die steuerliche Identifikationsnummer?",
+  "reference_answer": "Elf Stellen.",
+  "evidence": "elfstellige",
+  "gold_chunk_id": "47",
+  "gold_doc": "Steuerliche Identifikationsnummer"
+ },
+ {
+  "qid": "q13",
+  "question": "Wann wurde die steuerliche Identifikationsnummer eingeführt?",
+  "reference_answer": "Zum 1. Juli 2007.",
+  "evidence": "1. Juli 2007 eingeführt",
+  "gold_chunk_id": "50",
+  "gold_doc": "Steuerliche Identifikationsnummer"
+ },
+ {
+  "qid": "q14",
+  "question": "Wie viel Lohn- und Einkommensteuer nahm der deutsche Staat 2021 ein?",
+  "reference_answer": "Rund 290 Milliarden Euro.",
+  "evidence": "290 Milliarden Euro",
+  "gold_chunk_id": "66",
+  "gold_doc": "Einkommensteuer (Deutschland)"
+ },
+ {
+  "qid": "q15",
+  "question": "Welches Gesetz ist Rechtsgrundlage der Einkommensteuer?",
+  "reference_answer": "Das Einkommensteuergesetz (EStG).",
+  "evidence": "Einkommensteuergesetz (EStG)",
+  "gold_chunk_id": "66",
+  "gold_doc": "Einkommensteuer (Deutschland)"
+ },
+ {
+  "qid": "q16",
+  "question": "Wer führte 1891 die Einheits-Einkommensteuer mit Progression ein?",
+  "reference_answer": "Finanzminister Johannes von Miquel.",
+  "evidence": "Johannes von Miquel",
+  "gold_chunk_id": "69",
+  "gold_doc": "Einkommensteuer (Deutschland)"
+ },
+ {
+  "qid": "q17",
+  "question": "In welchem Jahr wurde der direkte Lohnsteuerabzug eingeführt?",
+  "reference_answer": "1920 (Erzbergersche Reform).",
+  "evidence": "1920",
+  "gold_chunk_id": "84",
+  "gold_doc": "Lohnsteuer (Deutschland)"
+ },
+ {
+  "qid": "q18",
+  "question": "Wie hießen die elektronischen Lohnsteuerabzugsmerkmale früher?",
+  "reference_answer": "Lohnsteuerkarte.",
+  "evidence": "Lohnsteuerkarte",
+  "gold_chunk_id": "84",
+  "gold_doc": "Lohnsteuer (Deutschland)"
+ },
+ {
+  "qid": "q19",
+  "question": "Wie hoch ist der Grundfreibetrag im Lohnsteuer-Rechenbeispiel?",
+  "reference_answer": "12.564 Euro.",
+  "evidence": "12.564",
+  "gold_chunk_id": "87",
+  "gold_doc": "Lohnsteuer (Deutschland)"
+ },
+ {
+  "qid": "q20",
+  "question": "Welcher andere Name wird für die Umsatzsteuer verwendet?",
+  "reference_answer": "Mehrwertsteuer (MwSt).",
+  "evidence": "Mehrwertsteuer",
+  "gold_chunk_id": "91",
+  "gold_doc": "Umsatzsteuer (Deutschland)"
+ },
+ {
+  "qid": "q21",
+  "question": "Wie wird das deutsche Umsatzsteuersystem bezeichnet?",
+  "reference_answer": "Allphasen-Nettosystem mit Vorsteuerabzug.",
+  "evidence": "Allphasen-Nettosystem mit Vorsteuerabzug",
+  "gold_chunk_id": "91",
+  "gold_doc": "Umsatzsteuer (Deutschland)"
+ },
+ {
+  "qid": "q22",
+  "question": "Wo hat das BAMF seinen Hauptsitz?",
+  "reference_answer": "In Nürnberg (ehemalige Südkaserne).",
+  "evidence": "Nürnberg",
+  "gold_chunk_id": "100",
+  "gold_doc": "Bundesamt für Migration und Flüchtlinge"
+ },
+ {
+  "qid": "q23",
+  "question": "Zu welchem Ministerium gehört das BAMF?",
+  "reference_answer": "Zum Bundesministerium des Innern (BMI).",
+  "evidence": "Bundesministeriums des Innern",
+  "gold_chunk_id": "100",
+  "gold_doc": "Bundesamt für Migration und Flüchtlinge"
+ },
+ {
+  "qid": "q24",
+  "question": "Wie viele Mitarbeiter hatte das Bundesamt 1980 etwa?",
+  "reference_answer": "Etwa 240.",
+  "evidence": "240 Mitarbeiter",
+  "gold_chunk_id": "103",
+  "gold_doc": "Bundesamt für Migration und Flüchtlinge"
+ },
+ {
+  "qid": "q25",
+  "question": "Wo hat das Auswärtige Amt seinen Nebensitz?",
+  "reference_answer": "In Bonn.",
+  "evidence": "Nebensitz in der Bundesstadt Bonn",
+  "gold_chunk_id": "117",
+  "gold_doc": "Auswärtiges Amt"
+ },
+ {
+  "qid": "q26",
+  "question": "Ab welcher Einwohnerzahl haben Städte in Hessen eigene Ausländerbehörden?",
+  "reference_answer": "Ab 50.000 Einwohnern.",
+  "evidence": "50 000 Einwohnern",
+  "gold_chunk_id": "135",
+  "gold_doc": "Ausländerbehörde"
+ },
+ {
+  "qid": "q27",
+  "question": "Wonach bestimmt sich im Allgemeinen die örtliche Zuständigkeit der Ausländerbehörde?",
+  "reference_answer": "Nach dem gewöhnlichen Aufenthaltsort des Ausländers.",
+  "evidence": "gewöhnlichen Aufenthaltsort",
+  "gold_chunk_id": "138",
+  "gold_doc": "Ausländerbehörde"
+ },
+ {
+  "qid": "q28",
+  "question": "Von wann ist das Fachkräfteeinwanderungsgesetz?",
+  "reference_answer": "Vom 15. August 2019.",
+  "evidence": "15. August 2019",
+  "gold_chunk_id": "142",
+  "gold_doc": "Fachkräfteeinwanderungsgesetz"
+ },
+ {
+  "qid": "q29",
+  "question": "Wie viele Artikel umfasst das Fachkräfteeinwanderungsgesetz?",
+  "reference_answer": "54 Artikel.",
+  "evidence": "54 Artikel",
+  "gold_chunk_id": "142",
+  "gold_doc": "Fachkräfteeinwanderungsgesetz"
+ },
+ {
+  "qid": "q30",
+  "question": "Wann beschloss das Bundeskabinett Eckpunkte zur Fachkräfteeinwanderung aus Drittstaaten?",
+  "reference_answer": "Am 30. November 2022.",
+  "evidence": "30. November 2022",
+  "gold_chunk_id": "145",
+  "gold_doc": "Fachkräfteeinwanderungsgesetz"
+ },
+ {
+  "qid": "q31",
+  "question": "Welches Gesetz ersetzte das Aufenthaltsgesetz?",
+  "reference_answer": "Es ersetzte das Ausländergesetz.",
+  "evidence": "ersetzt das Ausländergesetz",
+  "gold_chunk_id": "150",
+  "gold_doc": "Aufenthaltsgesetz"
+ },
+ {
+  "qid": "q32",
+  "question": "Welches Gesetz gilt statt des Aufenthaltsgesetzes für freizügigkeitsberechtigte Unionsbürger?",
+  "reference_answer": "Das Freizügigkeitsgesetz/EU.",
+  "evidence": "Freizügigkeitsgesetz/EU",
+  "gold_chunk_id": "150",
+  "gold_doc": "Aufenthaltsgesetz"
+ },
+ {
+  "qid": "q33",
+  "question": "Auf wie viele Jahre kann die Aufenthaltsfrist für die Einbürgerung bei besonderen Integrationsleistungen verkürzt werden?",
+  "reference_answer": "Auf drei Jahre.",
+  "evidence": "auf drei Jahre",
+  "gold_chunk_id": "167",
+  "gold_doc": "Einbürgerung"
+ },
+ {
+  "qid": "q34",
+  "question": "Welches Sprachniveau ist für eine verkürzte Einbürgerung nötig?",
+  "reference_answer": "C1.",
+  "evidence": "Stufe C1",
+  "gold_chunk_id": "167",
+  "gold_doc": "Einbürgerung"
+ },
+ {
+  "qid": "q35",
+  "question": "In welchem Jahr wurden die Integrationskurse eingeführt?",
+  "reference_answer": "2005.",
+  "evidence": "im Jahr 2005",
+  "gold_chunk_id": "199",
+  "gold_doc": "Integrationskurs"
+ },
+ {
+  "qid": "q36",
+  "question": "Wie viele Teilnehmende hatte der Integrationskurs 2022?",
+  "reference_answer": "340.000.",
+  "evidence": "340.000",
+  "gold_chunk_id": "202",
+  "gold_doc": "Integrationskurs"
+ },
+ {
+  "qid": "q37",
+  "question": "Wie hieß der Beitragsservice früher?",
+  "reference_answer": "Gebühreneinzugszentrale (GEZ).",
+  "evidence": "GEZ",
+  "gold_chunk_id": "216",
+  "gold_doc": "Rundfunkbeitrag"
+ },
+ {
+  "qid": "q38",
+  "question": "Seit wann gibt es den Rundfunkbeitrag?",
+  "reference_answer": "Seit 2013.",
+  "evidence": "seit 2013",
+  "gold_chunk_id": "216",
+  "gold_doc": "Rundfunkbeitrag"
+ },
+ {
+  "qid": "q39",
+  "question": "Wann nahm die erste Sendegesellschaft in Berlin den Sendebetrieb auf?",
+  "reference_answer": "Am 29. Oktober 1923.",
+  "evidence": "29. Oktober 1923",
+  "gold_chunk_id": "219",
+  "gold_doc": "Rundfunkbeitrag"
+ },
+ {
+  "qid": "q40",
+  "question": "Wie hoch ist das Kindergeld im Jahr 2026?",
+  "reference_answer": "259 Euro pro Monat und Kind.",
+  "evidence": "259 Euro",
+  "gold_chunk_id": "234",
+  "gold_doc": "Kindergeld (Deutschland)"
+ },
+ {
+  "qid": "q41",
+  "question": "Mit welchen Versicherungen bildet die GKV das Sozialversicherungssystem?",
+  "reference_answer": "Renten-, Arbeitslosen-, Unfall- und Pflegeversicherung.",
+  "evidence": "Renten-, Arbeitslosen-, Unfall- und Pflegeversicherung",
+  "gold_chunk_id": "261",
+  "gold_doc": "Gesetzliche Krankenversicherung"
+ },
+ {
+  "qid": "q42",
+  "question": "Warum gibt es in Deutschland keine einheitliche Sozialversicherungsnummer?",
+  "reference_answer": "Aus datenschutzrechtlichen Gründen.",
+  "evidence": "datenschutzrechtlichen Gründen",
+  "gold_chunk_id": "277",
+  "gold_doc": "Sozialversicherungsnummer"
+ },
+ {
+  "qid": "q43",
+  "question": "Seit wann heißt die Grundsicherung für Arbeitsuchende Bürgergeld?",
+  "reference_answer": "Seit dem 1. Januar 2023.",
+  "evidence": "1. Januar 2023",
+  "gold_chunk_id": "293",
+  "gold_doc": "Bürgergeld-Gesetz"
+ },
+ {
+  "qid": "q44",
+  "question": "Welche Behörde vergibt den Personalausweis?",
+  "reference_answer": "Die für den Hauptwohnsitz zuständige Personalausweisbehörde.",
+  "evidence": "Hauptwohnsitz zuständige Personalausweisbehörde",
+  "gold_chunk_id": "310",
+  "gold_doc": "Personalausweis (Deutschland)"
+ },
+ {
+  "qid": "q45",
+  "question": "In welchem Gesetz sind die Aufgaben der Finanzämter festgelegt?",
+  "reference_answer": "Im Gesetz über die Finanzverwaltung (FVG).",
+  "evidence": "Gesetz über die Finanzverwaltung",
+  "gold_chunk_id": "356",
+  "gold_doc": "Finanzamt"
+ },
+ {
+  "qid": "q46",
+  "question": "Wie viel Prozent der Einnahmen des Kölner Erzbistums machte die Kirchensteuer 2011 aus?",
+  "reference_answer": "Etwa 79 Prozent (706 Millionen Euro).",
+  "evidence": "79 Prozent",
+  "gold_chunk_id": "365",
+  "gold_doc": "Kirchensteuer (Deutschland)"
+ },
+ {
+  "qid": "q47",
+  "question": "Wann wurde der Solidaritätszuschlag im Bundesgesetzblatt verkündet?",
+  "reference_answer": "Am 24. Juni 1991.",
+  "evidence": "24. Juni 1991",
+  "gold_chunk_id": "378",
+  "gold_doc": "Solidaritätszuschlag"
+ }
+]
