@@ -1,4 +1,4 @@
-"""Contextual Retrieval (Anthropic 2024): LLM writes 1-2 sentence situating context per chunk. Deviation: only doc title + first 800 chars of doc are given (not full doc) due to 1.5B model context/CPU limits."""
+"""Contextual Retrieval (Anthropic 2024): LLM writes 1-2 sentence situating context per chunk. Deviation: only doc title + first 500 chars of doc are given (not full doc) due to 1.5B model context/CPU limits."""
 import json, sys, os, time
 sys.path.insert(0,"src"); from llm import generate
 docs={d["title"]:d for d in json.load(open("data/raw/corpus.json"))}
@@ -15,6 +15,6 @@ Gib einen kurzen Kontext (1-2 Sätze, auf Deutsch), der diesen Abschnitt im Gesa
 t0=time.time()
 for i,c in enumerate(chunks):
     if c["id"] in ctx: continue
-    ctx[c["id"]]=generate(P.format(t=c["doc"],lead=docs[c["doc"]]["text"][:800],c=c["text"]),max_tokens=60)
+    ctx[c["id"]]=generate(P.format(t=c["doc"],lead=docs[c["doc"]]["text"][:500],c=c["text"]),max_tokens=48)
     if i%25==0: json.dump(ctx,open(out,"w"),ensure_ascii=False); print(i,round(time.time()-t0),flush=True)
 json.dump(ctx,open(out,"w"),ensure_ascii=False); print("done",len(ctx),round(time.time()-t0))

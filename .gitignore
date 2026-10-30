@@ -2,4 +2,3 @@
 __pycache__/
 .env
 *.log
-data/questions_draft.py

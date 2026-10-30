@@ -211,7 +211,7 @@
   "qid": "q26",
   "question": "Ab welcher Einwohnerzahl haben Städte in Hessen eigene Ausländerbehörden?",
   "reference_answer": "Ab 50.000 Einwohnern.",
-  "evidence": "50 000 Einwohnern",
+  "evidence": "Städte ab 50",
   "gold_chunk_id": "135",
   "gold_doc": "Ausländerbehörde"
  },
