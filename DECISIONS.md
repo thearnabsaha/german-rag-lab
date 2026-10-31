@@ -1,0 +1,44 @@
+# DECISIONS
+
+Every important choice, why, alternatives, trade-off. Constraints throughout: free/local only, a **shared, CPU-only box** (8 vCPU, 16 GB RAM, no GPU; other agents' LLM servers were running concurrently, load average 17–25), no paid API keys (`GROQ_API_KEY`/`GEMINI_API_KEY` were not set).
+
+## Corpus
+- **Chose:** 28 German Wikipedia articles on immigration/admin/tax topics (Blaue Karte EU, Niederlassungserlaubnis, Aufenthaltsgesetz, Einbürgerung, Steuer-ID, Einkommen-/Lohn-/Umsatz-/Kirchensteuer, Soli, Kindergeld, BAMF, Ausländerbehörde, ...) via the MediaWiki API (plain-text extracts, revision ids saved in `data/raw/corpus.json`).
+- **Tried and rejected:** official government pages (make-it-in-germany.com). All 6 requests returned a bot-protection page ("Radware Page", 43 chars of text), so no usable text. BAMF URL returned 404. Six Wikipedia titles did not resolve (e.g. "Chancenkarte", "Steuerklasse (Deutschland)"); they were skipped, not substituted by hand.
+- **Truncation:** each article is cut to its first 6,000 characters. A first attempt used 12,000 chars (395 chunks), but LLM context generation ran at 0.3–2 tokens/s under box contention (≈2.5 min/chunk), so it was infeasible. Trade-off: smaller, easier corpus (229 chunks), so absolute retrieval scores are optimistic compared with a full-article index.
+
+## Chunking
+- Paragraph-aware packing to ≤1,000 chars with 150-char overlap (`src/chunking.py`). Wikipedia section headings are dropped. Alternatives: fixed token windows, semantic chunking. Kept simple and deterministic; there was no CPU budget for a chunk-size ablation with the LLM pipelines.
+
+## Question set
+- 48 German questions written by the agent (an LLM) from the downloaded chunk text. Each has a reference answer, a gold chunk id, and a **verbatim evidence substring**. A script asserts that the evidence occurs in the gold chunk; all 48 pass. They cover 24 of the 28 docs.
+- Relevance for metrics = any chunk containing the evidence string. Overlap can duplicate evidence into a neighbouring chunk, and that chunk is not penalised.
+- Bias: the questions are mostly factoid and lexically close to the source sentence, which favours BM25. Single author, no human annotation.
+
+## Embeddings / vector store
+- `intfloat/multilingual-e5-small` (Wang et al. 2022/2024, "Multilingual E5"), with the required `query:`/`passage:` prefixes. Chosen for CPU speed and German support. Alternatives: e5-base and BAAI/bge-m3 (Chen et al. 2024). Rejected because of RAM/CPU on the shared box.
+- Vector store: **FAISS IndexFlatIP** (exact cosine). pgvector/Chroma were not needed at 229 vectors, and FAISS needs no server.
+
+## Lexical retrieval
+- BM25Okapi (rank_bm25) with the NLTK Snowball German stemmer. Ablation: no stemming. No compound splitting (not implemented).
+
+## Fusion / reranker
+- Reciprocal Rank Fusion, k=60 (Cormack et al. 2009), top 50 from each retriever.
+- Reranker: `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (multilingual MiniLM trained on mMARCO, Bonifacio et al. 2021). Alternative: bge-reranker-base/v2-m3, which is larger and slower on CPU.
+
+## LLMs (all local via Ollama, CPU, temperature 0, seed 42)
+- **Generator:** `qwen2.5:1.5b` (Q4 GGUF from the Ollama library), the same for all 4 pipelines and also used for CRAG grading and query rewriting.
+- **Indexing-time LLM** (contextual chunk context, GraphRAG community summaries): `qwen2.5:0.5b`, a smaller model forced by CPU budget. This weakens Contextual Retrieval and GraphRAG compared with the papers, which used Claude/GPT-4-class models.
+- **Judge:** `llama3.2:1b`, a different model family from the generator to reduce self-preference bias (Zheng et al. 2023, "Judging LLM-as-a-judge"). Caveat: a 1B judge is weak and noisy. We therefore also report deterministic metrics (token-F1 against the reference, evidence-string-in-answer).
+- **RAGAS (Es et al. 2023)** was not used. Its metrics need a strong instruction-following LLM (OpenAI by default), and a 1B local model would make the decomposition-based faithfulness unreliable. Instead we use a RAGAS-inspired binary judge for faithfulness and correctness.
+- Ollama ran as a separate server on port 11435 with `num_gpu=0` (forced CPU), because the default server reported a phantom partial GPU offload and was shared with other agents' models.
+
+## Pipelines
+- (a) **Naive RAG:** dense top-5 → generator.
+- (b) **Contextual Retrieval** (Anthropic, Sep 2024): LLM-written 1–2 sentence context is prepended to every chunk before both BM25 and dense indexing → RRF → cross-encoder rerank → top-5. Deviation: the LLM sees only the title plus the first 500 chars of the article, not the whole document (context/CPU limits), and it uses a 0.5B model.
+- (c) **Corrective RAG** (CRAG, Yan et al. 2024; Self-RAG reflection idea, Asai et al. 2023): dense top-5 → LLM grades which chunks are relevant (JSON). If none are relevant, the LLM rewrites the query → hybrid (dense+BM25 on the rewrite, plus BM25 on the original) → re-grade. If still none, it abstains ("Ich weiß es nicht"). Differences from the paper: no trained T5 evaluator (an LLM prompt instead), no web-search fallback, and no knowledge-strip decomposition.
+- (d) **GraphRAG-style** (Edge et al. 2024): entities come from spaCy `de_core_news_sm` NER (ORG/LOC/PER/MISC) plus the doc title, **not LLM extraction**. Edges are within-chunk co-occurrence. Communities are found with Louvain (networkx, seed 42; the paper uses hierarchical Leiden). LLM summaries are written only for the 15 largest communities. Query time: local search ranks chunks by the number of query entities they mention (string match + NER), with dense score as the tie-break and fallback; the summary of the best-matching community is prepended as global context. There is no map-reduce global search and no relationship descriptions. This is a much-simplified approximation.
+
+## Metrics
+- Retrieval: Recall@1/5/10, MRR@10, nDCG@10 against evidence-bearing chunks, with 95% bootstrap CIs (1,000 resamples, seed 42) on R@5 and MRR.
+- E2E: judge correctness and faithfulness (binary), token-F1, evidence-in-answer, and p95 end-to-end latency (retrieval + all LLM calls). Latency is dominated by shared-CPU contention and is **not** representative of a dedicated machine.
