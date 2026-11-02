@@ -42,3 +42,9 @@ Every important choice, why, alternatives, trade-off. Constraints throughout: fr
 ## Metrics
 - Retrieval: Recall@1/5/10, MRR@10, nDCG@10 against evidence-bearing chunks, with 95% bootstrap CIs (1,000 resamples, seed 42) on R@5 and MRR.
 - E2E: judge correctness and faithfulness (binary), token-F1, evidence-in-answer, and p95 end-to-end latency (retrieval + all LLM calls). Latency is dominated by shared-CPU contention and is **not** representative of a dedicated machine.
+
+## Post-run notes (final)
+- **Ollama HTTP 500s** interrupted the contextual (at q35) and GraphRAG runs. `src/llm.py` now retries up to 4 times with backoff, and `eval_e2e.py` resumes from the jsonl. All 4 pipelines completed 48/48.
+- **Judge weakness, confirmed quantitatively:** in 18–25 of 48 answers per pipeline the answer contains the exact gold evidence, yet llama3.2:1b marked it incorrect (for example "1920" and "Lohnsteuerkarte"). Judge/evidence agreement was 0.44–0.60. *Decision:* report the judge score, but treat deterministic evidence-in-answer and token-F1 as primary. *Alternative:* a stronger free judge (Groq/Gemini free tier). No key was available.
+- **CRAG rewrite never fired:** the 1.5B grader marked ≥1 chunk relevant for every question (4.23/5 on average). It is a permissive grader, so CRAG ≈ naive with filtering. Calibrating the grader is noted as future work.
+- **No pipeline beat the naive baseline end to end.** This is reported as is.
