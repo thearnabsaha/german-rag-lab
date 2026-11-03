@@ -11,3 +11,4 @@ sentence-transformers==6.2.0
 spacy==3.8.18
 torch==2.15.0+cpu
 transformers==5.22.1
+qdrant-client==1.20.0

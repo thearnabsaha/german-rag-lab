@@ -3,7 +3,7 @@ Usage: LLM_BACKEND=nim python scripts/judge_nim.py <pipeline> [trials=3]. Resuma
 import json, sys, os, concurrent.futures as cf
 sys.path.insert(0, "src"); import llm
 name = sys.argv[1]; TRIALS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-chunks = {c["chunk_id"]: c["text"] for c in json.load(open("data/chunks.json"))}
+chunks = {c["id"]: c["text"] for c in json.load(open("data/chunks.json"))}
 Q = {q["qid"]: q for q in json.load(open("data/questions.json"))}
 gen = [json.loads(l) for l in open(f"results/nim/e2e_{name}.jsonl")]
 PROMPT = """Du bist ein strenger, fairer Prüfer für ein Frage-Antwort-System. Bewerte die Systemantwort nach drei Kriterien.

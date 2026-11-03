@@ -1,1 +1,2 @@
 2026-11-02 15:49 IST: Added NIM backend (rate limit 35 rpm, retries/backoff); tested generator nemotron-3-ultra (1.7s) and judge mistral-large-4 (50s first call). Starting NIM generation.
+2026-11-02 15:50 IST: Qdrant local vs FAISS: identical top-10 rankings on 48/48 queries (R@5 0.979, MRR 0.920 both); search p95 0.33 ms Qdrant vs 0.013 ms FAISS (excl. query embedding).
