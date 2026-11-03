@@ -30,7 +30,7 @@ def work(gt):
         rec.update(parsed=True, correct=int(j["correct"]) == 1, faithful=int(j["faithful"]) == 1, relevance=float(j["relevance"]))
     except Exception as e: rec["error"] = str(e)[:100]
     return rec
-with cf.ThreadPoolExecutor(int(os.environ.get("JUDGE_WORKERS", "4"))) as ex, open(out, "a") as f:
+with cf.ThreadPoolExecutor(int(os.environ.get("JUDGE_WORKERS", "8"))) as ex, open(out, "a") as f:
     for rec in ex.map(work, jobs):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
         print(rec["qid"], rec["trial"], rec["parsed"], rec["correct"], rec["faithful"], rec["relevance"], flush=True)
