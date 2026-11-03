@@ -1,0 +1,1 @@
+2026-11-02 15:49 IST: Added NIM backend (rate limit 35 rpm, retries/backoff); tested generator nemotron-3-ultra (1.7s) and judge mistral-large-4 (50s first call). Starting NIM generation.

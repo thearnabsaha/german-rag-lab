@@ -24,17 +24,19 @@ def judge(q, ref, ctx_text, a):
         j = json.loads(generate(JUDGE.format(q=q, ref=ref, ctx=ctx_text[:2500], a=a), model=JUDGE_MODEL, max_tokens=30, json_mode=True))
         return int(j.get("correct", 0)) == 1, int(j.get("faithful", 0)) == 1, True
     except Exception: return False, False, False
-out = f"results/e2e_{name}.jsonl"; done = set()
+NIM = llm.BACKEND == "nim"
+if NIM: os.makedirs("results/nim", exist_ok=True)
+out = f"results/nim/e2e_{name}.jsonl" if NIM else f"results/e2e_{name}.jsonl"; done = set()
 if os.path.exists(out): done = {json.loads(l)["qid"] for l in open(out)}
 for q in Q:
     if q["qid"] in done: continue
     t = time.perf_counter(); r = run(q["question"]); lat = time.perf_counter() - t
     rel = M.relevant_set(q, chunks)
     ctx_text = "\n".join(S.text.get(i, "") for i in r["context_ids"])
-    c, f, ok = judge(q["question"], q["reference_answer"], ctx_text, r["answer"])
+    c, f, ok = (None, None, None) if NIM else judge(q["question"], q["reference_answer"], ctx_text, r["answer"])
     rec = dict(qid=q["qid"], pipeline=name, answer=r["answer"], ranked=r["ranked"], context_ids=r["context_ids"], trace=r["trace"], latency_s=lat,
                recall5=M.recall_at(r["ranked"], rel, 5), mrr10=M.mrr_at(r["ranked"], rel), token_f1=M.token_f1(r["answer"], q["reference_answer"]),
                evidence_in_answer=q["evidence"].lower() in r["answer"].lower(), judge_correct=c, judge_faithful=f, judge_parsed=ok,
-               generator=GEN_MODEL, judge=JUDGE_MODEL)
+               generator=GEN_MODEL, judge=None if NIM else JUDGE_MODEL)
     open(out, "a").write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(q["qid"], round(lat, 1), rec["recall5"], c, f, r["answer"][:80].replace("\n", " "), flush=True)
