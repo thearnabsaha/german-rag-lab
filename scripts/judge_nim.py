@@ -2,6 +2,7 @@
 Usage: LLM_BACKEND=nim python scripts/judge_nim.py <pipeline> [trials=3]. Resumable: results/nim/judge_<p>.jsonl keyed by (qid, trial)."""
 import json, sys, os, concurrent.futures as cf
 sys.path.insert(0, "src"); import llm
+if os.environ.get("JUDGE_OWNER") != "1": sys.exit("judging is driven by scripts/judge_chain_nim.sh (JUDGE_OWNER=1)")
 name = sys.argv[1]; TRIALS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 chunks = {c["id"]: c["text"] for c in json.load(open("data/chunks.json"))}
 Q = {q["qid"]: q for q in json.load(open("data/questions.json"))}
@@ -19,7 +20,7 @@ Kriterien:
 - relevance: 1-5, wie direkt die Systemantwort die Frage beantwortet (5 = vollständig und direkt, 1 = beantwortet die Frage nicht).
 Gib nur JSON zurück: {{"correct": 0 oder 1, "faithful": 0 oder 1, "relevance": 1-5}}"""
 out = f"results/nim/judge_{name}.jsonl"
-done = {(r["qid"], r["trial"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
+done = {(r["qid"], r["trial"]) for r in map(json.loads, open(out)) if r["parsed"]} if os.path.exists(out) else set()
 jobs = [(g, t) for t in range(TRIALS) for g in gen if (g["qid"], t) not in done]
 def work(gt):
     g, t = gt; q = Q[g["qid"]]
@@ -30,7 +31,7 @@ def work(gt):
         rec.update(parsed=True, correct=int(j["correct"]) == 1, faithful=int(j["faithful"]) == 1, relevance=float(j["relevance"]))
     except Exception as e: rec["error"] = str(e)[:100]
     return rec
-with cf.ThreadPoolExecutor(int(os.environ.get("JUDGE_WORKERS", "8"))) as ex, open(out, "a") as f:
+with cf.ThreadPoolExecutor(int(os.environ.get("JUDGE_WORKERS", "16"))) as ex, open(out, "a") as f:
     for rec in ex.map(work, jobs):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
         print(rec["qid"], rec["trial"], rec["parsed"], rec["correct"], rec["faithful"], rec["relevance"], flush=True)
