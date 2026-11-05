@@ -2,3 +2,6 @@
 2026-11-02 15:50 IST: Qdrant local vs FAISS: identical top-10 rankings on 48/48 queries (R@5 0.979, MRR 0.920 both); search p95 0.33 ms Qdrant vs 0.013 ms FAISS (excl. query embedding).
 2026-11-02 15:53 IST: NIM generation finished for naive (48/48 answers).
 2026-11-02 16:00 IST: NIM generation finished for contextual (48/48 answers).
+2026-11-02 16:41 IST: NIM judge pass 1/3 done for naive (47 parsed verdicts).
+2026-11-02 16:49 IST: NIM judge pass 1/3 done for contextual (48 parsed verdicts).
+2026-11-02 16:53 IST: Added 35 agent-authored questions (25 multi-hop, 10 low-overlap paraphrase; evidence verified verbatim) -> data/questions_v2.json (83). Added CRAG v2 (strict per-chunk 0-2 grading + sufficiency check + decomposition rewrite). Extension runs started.

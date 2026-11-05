@@ -101,3 +101,41 @@ def graphrag(S, G, q, k=5, nlp=None):
     texts = dict(S.text); ctx_ids = ranked[:k]
     if summ: texts["__comm"] = "Community-Zusammenfassung: " + summ; ctx_ids = ["__comm"] + ctx_ids
     return dict(ranked=ranked, context_ids=ranked[:k], answer=answer(q, ctx_ids, texts), trace={"entities": ents, "community_summary": bool(summ)})
+
+# (c') CRAG v2: stricter evaluator. Per-chunk 0/1/2 scores (only 2 = "directly contains needed fact" counts) plus an explicit
+# sufficiency check over the kept chunks. If not sufficient -> decompose/rewrite into up to 2 sub-queries, hybrid retrieval, re-grade, merge.
+# If nothing scores 2 after correction -> abstain ("Ich weiß es nicht."). Mirrors CRAG's Correct/Ambiguous/Incorrect actions (Yan et al. 2024) without web search.
+GRADE2 = """Frage: {q}
+
+{ctx}
+
+Bewerte jeden nummerierten Auszug streng: 2 = enthält direkt eine Tatsache, die zur Beantwortung nötig ist; 1 = nur thematisch verwandt; 0 = irrelevant.
+Prüfe danach: Reichen die mit 2 bewerteten Auszüge zusammen aus, um ALLE Teile der Frage vollständig zu beantworten?
+Antworte nur als JSON: {{"scores": [Wert je Auszug in Reihenfolge], "sufficient": true oder false}}"""
+DECOMP = """Zerlege die Frage in höchstens zwei kurze, eigenständige Suchanfragen für ein deutsches Lexikon (Schlüsselbegriffe, Synonyme). Wenn die Frage nur einen Teil hat, formuliere sie als eine bessere Suchanfrage um.
+Frage: {q}
+Antworte nur als JSON: {{"queries": ["...", "..."]}}"""
+def grade2(q, ids, texts):
+    ctx = "\n\n".join(f"[{n+1}] {texts[i][:700]}" for n, i in enumerate(ids))
+    try:
+        j = json.loads(generate(GRADE2.format(q=q, ctx=ctx), max_tokens=80, json_mode=True))
+        sc = [int(x) for x in j.get("scores", [])][:len(ids)]; suff = bool(j.get("sufficient", False))
+    except Exception: sc, suff = [], False
+    return [i for i, s in zip(ids, sc) if s >= 2], suff, sc
+def crag2(S, q, k=5):
+    r = [i for i, _ in S.dense.search(q, 10)]; tr = {"rewrite": None, "fallback": False, "action": "correct"}
+    rel, suff, sc = grade2(q, r[:k], S.text); tr["scores1"] = sc; tr["sufficient1"] = suff
+    if not suff:
+        tr["action"] = "ambiguous" if rel else "incorrect"
+        try: sub = [s for s in json.loads(generate(DECOMP.format(q=q), max_tokens=80, json_mode=True)).get("queries", []) if isinstance(s, str) and s.strip()][:2]
+        except Exception: sub = []
+        sub = sub or [q]; tr["rewrite"] = sub
+        lists = [S.bm25.search(q, 50), S.dense.search(q, 50)] + [l for s in sub for l in (S.dense.search(s, 50), S.bm25.search(s, 50))]
+        r2 = [i for i, _ in R.rrf(lists, top=10)]
+        new = [i for i in r2 if i not in rel][:k]
+        rel2, suff2, sc2 = grade2(q, (rel + new)[:k + 2], S.text); tr["scores2"] = sc2; tr["sufficient2"] = suff2
+        rel = rel2 or rel; r = r2
+        if not rel: tr["fallback"] = True
+    tr["n_relevant"] = len(rel)
+    ranked = rel + [i for i in r if i not in rel]
+    return dict(ranked=ranked[:10], context_ids=rel, answer=answer(q, rel, S.text), trace=tr)

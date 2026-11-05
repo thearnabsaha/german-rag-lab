@@ -5,7 +5,7 @@ sys.path.insert(0, "src"); import llm
 if os.environ.get("JUDGE_OWNER") != "1": sys.exit("judging is driven by scripts/judge_chain_nim.sh (JUDGE_OWNER=1)")
 name = sys.argv[1]; TRIALS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 chunks = {c["id"]: c["text"] for c in json.load(open("data/chunks.json"))}
-Q = {q["qid"]: q for q in json.load(open("data/questions.json"))}
+Q = {q["qid"]: q for q in json.load(open("data/questions_v2.json"))}
 gen = [json.loads(l) for l in open(f"results/nim/e2e_{name}.jsonl")]
 PROMPT = """Du bist ein strenger, fairer Prüfer für ein Frage-Antwort-System. Bewerte die Systemantwort nach drei Kriterien.
 Frage: {q}
@@ -31,7 +31,7 @@ def work(gt):
         rec.update(parsed=True, correct=int(j["correct"]) == 1, faithful=int(j["faithful"]) == 1, relevance=float(j["relevance"]))
     except Exception as e: rec["error"] = str(e)[:100]
     return rec
-with cf.ThreadPoolExecutor(int(os.environ.get("JUDGE_WORKERS", "16"))) as ex, open(out, "a") as f:
+with cf.ThreadPoolExecutor(int(os.environ.get("JUDGE_WORKERS", "24"))) as ex, open(out, "a") as f:
     for rec in ex.map(work, jobs):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
         print(rec["qid"], rec["trial"], rec["parsed"], rec["correct"], rec["faithful"], rec["relevance"], flush=True)
