@@ -1,41 +1,63 @@
-"""Summarise NIM run: majority vote over judge trials, bootstrap 95% CIs (2000 resamples, seed 0), trial variance, judge-vs-evidence agreement."""
-import json, numpy as np, os
+"""Summarise the NIM run on questions_v2 by subset (original48 / multihop / paraphrase / all).
+Retrieval + answer metrics recomputed from stored ranked lists and answers. Judge: majority vote over available trials.
+Bootstrap 95% CI: 2000 resamples over questions, seed 0."""
+import json, os, sys, numpy as np
+sys.path.insert(0, "src"); import metrics as M
 rng = np.random.default_rng(0)
 def ci(x):
-    x = np.asarray(x, float); b = [rng.choice(x, len(x)).mean() for _ in range(2000)]
+    x = np.asarray(x, float)
+    if len(x) == 0: return None
+    b = [rng.choice(x, len(x)).mean() for _ in range(2000)]
     return [float(x.mean()), float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))]
-S = {}; rows = []
-for p in ["naive", "contextual", "crag", "graphrag"]:
-    g = {r["qid"]: r for r in map(json.loads, open(f"results/nim/e2e_{p}.jsonl"))}
-    J = [r for r in map(json.loads, open(f"results/nim/judge_{p}.jsonl"))] if os.path.exists(f"results/nim/judge_{p}.jsonl") else []
+Q = {q["qid"]: q for q in json.load(open("data/questions_v2.json"))}
+subset = lambda q: q["subset"] if q["type"] == "single" else q["type"]
+PIPES = ["naive", "contextual", "crag", "crag2", "graphrag"]
+def per_q(g, q):
+    hops = [set(h) for h in q["gold_chunk_ids_per_hop"]]; allg = set().union(*hops); r = g["ranked"]; a = g["answer"].lower()
+    return dict(r5_all=float(all(any(i in h for i in r[:5]) for h in hops)), hop_r5=float(np.mean([any(i in h for i in r[:5]) for h in hops])),
+                mrr=M.mrr_at(r, allg), f1=M.token_f1(g["answer"], q["reference_answer"]),
+                keys=float(all(k.lower() in a for k in q["answer_keys"])), lat=g["latency_s"], idk=float("weiß es nicht" in a))
+S = {}; tables = {}
+for p in PIPES:
+    fn = f"results/nim/e2e_{p}.jsonl"
+    if not os.path.exists(fn): continue
+    G = {}
+    for r in map(json.loads, open(fn)): G[r["qid"]] = r
+    J = list(map(json.loads, open(f"results/nim/judge_{p}.jsonl"))) if os.path.exists(f"results/nim/judge_{p}.jsonl") else []
     by = {}
     for r in J:
-        if r["parsed"]: by.setdefault(r["qid"], {})[r["trial"]] = r
-    T = sorted({r["trial"] for r in J}); qs = [q for q in g if q in by]
-    maj = lambda q, k: np.mean([v[k] for v in by[q].values()]) > 0.5
-    corr = [maj(q, "correct") for q in qs]; faith = [maj(q, "faithful") for q in qs]
-    relv = [np.mean([v["relevance"] for v in by[q].values()]) for q in qs]
-    trial_means = {k: [float(np.mean([by[q][t][k] for q in qs if t in by[q]])) for t in T] for k in ["correct", "faithful", "relevance"]}
-    unanim = float(np.mean([len({v["correct"] for v in by[q].values()}) == 1 for q in qs])) if qs else None
-    ev = [g[q]["evidence_in_answer"] for q in qs]
-    lat = [r["latency_s"] for r in g.values()]; tr = [r["trace"] for r in g.values()]
-    s = dict(n_questions=len(g), n_judged=len(qs), judge_trials=len(T), judge_calls=len(J), judge_parse_fail=sum(not r["parsed"] for r in J),
-             recall5=float(np.mean([r["recall5"] for r in g.values()])), mrr10=float(np.mean([r["mrr10"] for r in g.values()])),
-             judge_correct=ci(corr) if qs else None, judge_faithful=ci(faith) if qs else None, relevance_1to5=ci(relv) if qs else None,
-             trial_means=trial_means, trial_std={k: float(np.std(v)) for k, v in trial_means.items()}, correct_unanimous_across_trials=unanim,
-             token_f1=ci([r["token_f1"] for r in g.values()]), evidence_in_answer=ci([r["evidence_in_answer"] for r in g.values()]),
-             judge_evidence_agreement=float(np.mean([a == b for a, b in zip(corr, ev)])) if qs else None,
-             evidence_but_judged_wrong=int(sum(e and not c for c, e in zip(corr, ev))),
-             p50_s=float(np.percentile(lat, 50)), p95_s=float(np.percentile(lat, 95)),
-             crag_rewrites=sum(1 for t in tr if t.get("rewrite")) if p == "crag" else None,
-             crag_abstentions=sum(1 for t in tr if t.get("fallback")) if p == "crag" else None,
-             crag_mean_relevant=float(np.mean([t.get("n_relevant", 0) for t in tr])) if p == "crag" else None,
-             idk_answers=sum("weiß es nicht" in r["answer"].lower() for r in g.values()),
-             generator=next(iter(g.values()))["generator"], judge=J[0]["judge"] if J else None)
-    S[p] = s
-    f = lambda c: f"{c[0]:.3f} ({c[1]:.2f}–{c[2]:.2f})" if c else "n/a"
-    rows.append(f"| {p} | {s['n_questions']} | {s['recall5']:.3f} | {s['mrr10']:.3f} | {f(s['judge_correct'])} | {f(s['judge_faithful'])} | {f(s['relevance_1to5'])} | {f(s['token_f1'])} | {f(s['evidence_in_answer'])} | {s['judge_evidence_agreement'] if s['judge_evidence_agreement'] is None else round(s['judge_evidence_agreement'],3)} | {s['p50_s']:.1f} | {s['p95_s']:.1f} |")
-json.dump(S, open("results/nim/summary.json", "w"), indent=1)
-hdr = "| Pipeline | n | R@5 | MRR@10 | Judge correct (maj. of 3, 95% CI) | Judge faithful | Answer relevance 1–5 | Token-F1 | Evidence in answer | Judge–evidence agreement | p50 s | p95 s |\n|" + "---|" * 12
-open("results/nim/e2e_table.md", "w").write(hdr + "\n" + "\n".join(rows) + "\n"); print(hdr); print("\n".join(rows))
-for p, s in S.items(): print(p, "trial_std", s["trial_std"], "unanimous", s["correct_unanimous_across_trials"], "ev_but_wrong", s["evidence_but_judged_wrong"], "parsefail", s["judge_parse_fail"], "idk", s["idk_answers"], "crag", s["crag_rewrites"], s["crag_abstentions"], s["crag_mean_relevant"])
+        if r["parsed"] and r["qid"] in G: by.setdefault(r["qid"], {})[r["trial"]] = r
+    for sub in ["original48", "multihop", "paraphrase", "all"]:
+        qs = [k for k in G if k in Q and (sub == "all" or subset(Q[k]) == sub)]
+        if not qs: continue
+        m = {k: per_q(G[k], Q[k]) for k in qs}; jq = [k for k in qs if k in by]
+        maj = lambda k, f: float(np.mean([v[f] for v in by[k].values()]) > 0.5)
+        trials = sorted({t for k in jq for t in by[k]})
+        tm = {f: [float(np.mean([by[k][t][f] for k in jq if t in by[k]])) for t in trials] for f in ["correct", "faithful", "relevance"]}
+        corr = [maj(k, "correct") for k in jq]; keys = [m[k]["keys"] for k in jq]
+        tr = [G[k]["trace"] for k in qs]
+        S[(p, sub)] = s = dict(pipeline=p, subset=sub, n=len(qs), n_judged=len(jq), trials_per_q=(min(len(by[k]) for k in jq), max(len(by[k]) for k in jq)) if jq else None,
+            r5_all=ci([m[k]["r5_all"] for k in qs]), hop_r5=float(np.mean([m[k]["hop_r5"] for k in qs])), mrr=float(np.mean([m[k]["mrr"] for k in qs])),
+            judge_correct=ci(corr), judge_faithful=ci([maj(k, "faithful") for k in jq]), relevance=ci([np.mean([v["relevance"] for v in by[k].values()]) for k in jq]),
+            trial_means=tm, trial_std={f: float(np.std(v)) for f, v in tm.items()},
+            unanimous_correct=float(np.mean([len({v["correct"] for v in by[k].values()}) == 1 for k in jq])) if jq else None,
+            token_f1=ci([m[k]["f1"] for k in qs]), keys_in_answer=ci([m[k]["keys"] for k in qs]),
+            judge_keys_agreement=float(np.mean([a == b for a, b in zip(corr, keys)])) if jq else None,
+            keys_but_judged_wrong=int(sum(b and not a for a, b in zip(corr, keys))), judged_right_without_keys=int(sum(a and not b for a, b in zip(corr, keys))),
+            p50_s=float(np.percentile([m[k]["lat"] for k in qs], 50)), p95_s=float(np.percentile([m[k]["lat"] for k in qs], 95)), idk=int(sum(m[k]["idk"] for k in qs)),
+            rewrites=sum(1 for t in tr if t.get("rewrite")) if p.startswith("crag") else None, abstentions=sum(1 for t in tr if t.get("fallback")) if p.startswith("crag") else None,
+            actions={a: sum(t.get("action") == a for t in tr) for a in ["correct", "ambiguous", "incorrect"]} if p == "crag2" else None,
+            generator=next(iter(G.values()))["generator"], judge=J[0]["judge"] if J else None)
+f = lambda c, d=3: "n/a" if not c else f"{c[0]:.{d}f} ({c[1]:.{d-1}f}–{c[2]:.{d-1}f})"
+out = []
+for sub in ["original48", "multihop", "paraphrase", "all"]:
+    rows = [s for (p, sb), s in S.items() if sb == sub]
+    if not rows: continue
+    out.append(f"\n### Subset: {sub}\n\n| Pipeline | n | judged (trials) | R@5 all hops (95% CI) | hop-R@5 | MRR@10 | Judge correct (maj.) | Judge faithful | Answer relevance 1–5 | Token-F1 | Answer keys present | Judge–keys agree | p50 s | p95 s |\n|" + "---|" * 14)
+    for s in rows:
+        out.append(f"| {s['pipeline']} | {s['n']} | {s['n_judged']} ({s['trials_per_q']}) | {f(s['r5_all'])} | {s['hop_r5']:.3f} | {s['mrr']:.3f} | {f(s['judge_correct'])} | {f(s['judge_faithful'])} | {f(s['relevance'],2)} | {f(s['token_f1'])} | {f(s['keys_in_answer'])} | {'n/a' if s['judge_keys_agreement'] is None else round(s['judge_keys_agreement'],3)} | {s['p50_s']:.1f} | {s['p95_s']:.1f} |")
+open("results/nim/e2e_table.md", "w").write("\n".join(out) + "\n")
+json.dump({f"{p}|{sb}": s for (p, sb), s in S.items()}, open("results/nim/summary.json", "w"), indent=1)
+print("\n".join(out))
+for (p, sb), s in S.items():
+    print(p, sb, "trial_std", {k: round(v, 3) for k, v in s["trial_std"].items()}, "unanim", s["unanimous_correct"], "keys_but_wrong", s["keys_but_judged_wrong"], "right_wo_keys", s["judged_right_without_keys"], "idk", s["idk"], "rew", s["rewrites"], "abst", s["abstentions"], s["actions"])

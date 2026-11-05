@@ -1,0 +1,380 @@
+{
+ "naive|original48": {
+  "pipeline": "naive",
+  "subset": "original48",
+  "n": 48,
+  "n_judged": 47,
+  "trials_per_q": [
+   1,
+   1
+  ],
+  "r5_all": [
+   0.9791666666666666,
+   0.9375,
+   1.0
+  ],
+  "hop_r5": 0.9791666666666666,
+  "mrr": 0.920138888888889,
+  "judge_correct": [
+   0.9787234042553191,
+   0.9361702127659575,
+   1.0
+  ],
+  "judge_faithful": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "relevance": [
+   4.914893617021277,
+   4.74468085106383,
+   5.0
+  ],
+  "trial_means": {
+   "correct": [
+    0.9787234042553191
+   ],
+   "faithful": [
+    1.0
+   ],
+   "relevance": [
+    4.914893617021277
+   ]
+  },
+  "trial_std": {
+   "correct": 0.0,
+   "faithful": 0.0,
+   "relevance": 0.0
+  },
+  "unanimous_correct": 1.0,
+  "token_f1": [
+   0.4143482859088509,
+   0.35848578719164537,
+   0.4706871720989851
+  ],
+  "keys_in_answer": [
+   0.9166666666666666,
+   0.8333333333333334,
+   0.9791666666666666
+  ],
+  "judge_keys_agreement": 0.9574468085106383,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 2,
+  "p50_s": 4.661506288997771,
+  "p95_s": 8.799380745307278,
+  "idk": 2,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "naive|all": {
+  "pipeline": "naive",
+  "subset": "all",
+  "n": 48,
+  "n_judged": 47,
+  "trials_per_q": [
+   1,
+   1
+  ],
+  "r5_all": [
+   0.9791666666666666,
+   0.9375,
+   1.0
+  ],
+  "hop_r5": 0.9791666666666666,
+  "mrr": 0.920138888888889,
+  "judge_correct": [
+   0.9787234042553191,
+   0.9361702127659575,
+   1.0
+  ],
+  "judge_faithful": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "relevance": [
+   4.914893617021277,
+   4.74468085106383,
+   5.0
+  ],
+  "trial_means": {
+   "correct": [
+    0.9787234042553191
+   ],
+   "faithful": [
+    1.0
+   ],
+   "relevance": [
+    4.914893617021277
+   ]
+  },
+  "trial_std": {
+   "correct": 0.0,
+   "faithful": 0.0,
+   "relevance": 0.0
+  },
+  "unanimous_correct": 1.0,
+  "token_f1": [
+   0.4143482859088509,
+   0.35839190825174283,
+   0.4715906664750511
+  ],
+  "keys_in_answer": [
+   0.9166666666666666,
+   0.8333333333333334,
+   0.9791666666666666
+  ],
+  "judge_keys_agreement": 0.9574468085106383,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 2,
+  "p50_s": 4.661506288997771,
+  "p95_s": 8.799380745307278,
+  "idk": 2,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "contextual|original48": {
+  "pipeline": "contextual",
+  "subset": "original48",
+  "n": 48,
+  "n_judged": 48,
+  "trials_per_q": [
+   1,
+   1
+  ],
+  "r5_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hop_r5": 1.0,
+  "mrr": 0.9305555555555555,
+  "judge_correct": [
+   0.9791666666666666,
+   0.9375,
+   1.0
+  ],
+  "judge_faithful": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "relevance": [
+   4.916666666666667,
+   4.75,
+   5.0
+  ],
+  "trial_means": {
+   "correct": [
+    0.9791666666666666
+   ],
+   "faithful": [
+    1.0
+   ],
+   "relevance": [
+    4.916666666666667
+   ]
+  },
+  "trial_std": {
+   "correct": 0.0,
+   "faithful": 0.0,
+   "relevance": 0.0
+  },
+  "unanimous_correct": 1.0,
+  "token_f1": [
+   0.4225315371261578,
+   0.3704224502403198,
+   0.4729686069094448
+  ],
+  "keys_in_answer": [
+   0.9166666666666666,
+   0.8333333333333334,
+   0.9791666666666666
+  ],
+  "judge_keys_agreement": 0.9375,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 3,
+  "p50_s": 6.649583046499174,
+  "p95_s": 18.168447170296705,
+  "idk": 1,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "contextual|all": {
+  "pipeline": "contextual",
+  "subset": "all",
+  "n": 48,
+  "n_judged": 48,
+  "trials_per_q": [
+   1,
+   1
+  ],
+  "r5_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hop_r5": 1.0,
+  "mrr": 0.9305555555555555,
+  "judge_correct": [
+   0.9791666666666666,
+   0.9375,
+   1.0
+  ],
+  "judge_faithful": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "relevance": [
+   4.916666666666667,
+   4.75,
+   5.0
+  ],
+  "trial_means": {
+   "correct": [
+    0.9791666666666666
+   ],
+   "faithful": [
+    1.0
+   ],
+   "relevance": [
+    4.916666666666667
+   ]
+  },
+  "trial_std": {
+   "correct": 0.0,
+   "faithful": 0.0,
+   "relevance": 0.0
+  },
+  "unanimous_correct": 1.0,
+  "token_f1": [
+   0.4225315371261578,
+   0.3744295057376762,
+   0.4690544544205293
+  ],
+  "keys_in_answer": [
+   0.9166666666666666,
+   0.8333333333333334,
+   0.9791666666666666
+  ],
+  "judge_keys_agreement": 0.9375,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 3,
+  "p50_s": 6.649583046499174,
+  "p95_s": 18.168447170296705,
+  "idk": 1,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "crag|original48": {
+  "pipeline": "crag",
+  "subset": "original48",
+  "n": 33,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.9696969696969697,
+   0.9090909090909091,
+   1.0
+  ],
+  "hop_r5": 0.9696969696969697,
+  "mrr": 0.9595959595959597,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.43505341616093096,
+   0.3784224999338987,
+   0.4877266438346862
+  ],
+  "keys_in_answer": [
+   0.8484848484848485,
+   0.7272727272727273,
+   0.9696969696969697
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 48.93042172699643,
+  "p95_s": 169.41139159460724,
+  "idk": 2,
+  "rewrites": 2,
+  "abstentions": 2,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "crag|all": {
+  "pipeline": "crag",
+  "subset": "all",
+  "n": 33,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.9696969696969697,
+   0.9090909090909091,
+   1.0
+  ],
+  "hop_r5": 0.9696969696969697,
+  "mrr": 0.9595959595959597,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.43505341616093096,
+   0.37928717955825325,
+   0.4903691224457126
+  ],
+  "keys_in_answer": [
+   0.8484848484848485,
+   0.7272727272727273,
+   0.9696969696969697
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 48.93042172699643,
+  "p95_s": 169.41139159460724,
+  "idk": 2,
+  "rewrites": 2,
+  "abstentions": 2,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ }
+}
