@@ -7,3 +7,13 @@
 2026-11-02 16:53 IST: Added 35 agent-authored questions (25 multi-hop, 10 low-overlap paraphrase; evidence verified verbatim) -> data/questions_v2.json (83). Added CRAG v2 (strict per-chunk 0-2 grading + sufficiency check + decomposition rewrite). Extension runs started.
 2026-11-02 17:12 IST: NIM generation finished for crag (48/48 answers).
 2026-11-02 17:20 IST: crag generation 48/48 (2 rewrites, 2 abstentions); partial NIM results + Qdrant-vs-FAISS written to RESULTS.md; extension/judge chain still running.
+2026-11-02 17:52 IST: NIM generation finished for graphrag (48/48 answers).
+2026-11-02 17:54 IST: NIM judging (3 trials) finished for naive (49 verdicts).
+2026-11-02 17:55 IST: NIM judging (3 trials) finished for contextual (48 verdicts).
+2026-11-02 17:57 IST: NIM judging (3 trials) finished for crag ( verdicts).
+2026-11-02 17:58 IST: NIM judging (3 trials) finished for graphrag ( verdicts).
+2026-11-02 19:21 IST: NIM generation on 83-question set finished for crag2 (83 answers).
+2026-11-02 19:42 IST: NIM generation on 83-question set finished for naive (83 answers).
+2026-11-02 19:48 IST: NIM generation on 83-question set finished for contextual (83 answers).
+2026-11-02 20:56 IST: NIM generation on 83-question set finished for crag (83 answers).
+2026-11-02 21:44 IST: NIM generation on 83-question set finished for graphrag (83 answers).
