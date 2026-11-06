@@ -7,6 +7,7 @@ name = sys.argv[1]; TRIALS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 chunks = {c["id"]: c["text"] for c in json.load(open("data/chunks.json"))}
 Q = {q["qid"]: q for q in json.load(open("data/questions_v2.json"))}
 gen = [json.loads(l) for l in open(f"results/nim/e2e_{name}.jsonl")]
+if os.environ.get("JUDGE_PREFIX"): gen = [g for g in gen if g["qid"].startswith(os.environ["JUDGE_PREFIX"])]  # wrap-up: judge a fixed subset only
 PROMPT = """Du bist ein strenger, fairer Prüfer für ein Frage-Antwort-System. Bewerte die Systemantwort nach drei Kriterien.
 Frage: {q}
 Referenzantwort: {ref}
@@ -32,6 +33,7 @@ def work(gt):
     except Exception as e: rec["error"] = str(e)[:100]
     return rec
 with cf.ThreadPoolExecutor(int(os.environ.get("JUDGE_WORKERS", "24"))) as ex, open(out, "a") as f:
-    for rec in ex.map(work, jobs):
+    for fut in cf.as_completed([ex.submit(work, j) for j in jobs]):  # write as they finish (map blocked on slow head-of-line calls)
+        rec = fut.result()
         f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
         print(rec["qid"], rec["trial"], rec["parsed"], rec["correct"], rec["faithful"], rec["relevance"], flush=True)

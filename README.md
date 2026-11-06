@@ -16,3 +16,14 @@ Generator: `qwen2.5:1.5b`. Judge: `llama3.2:1b`. Indexing LLM: `qwen2.5:0.5b` (a
 Layout: `scripts/` (download, contextualize, build_graph, eval_retrieval, eval_e2e, summarize, run_all.sh), `src/` (chunking, retrieval, pipelines, llm, metrics), `data/` (frozen corpus, chunks, questions, contexts, graph), `results/`.
 
 No API keys are needed. `.env.example` holds only optional placeholders, and `.env` is git-ignored.
+
+## Reproduce the NIM run (phase 2)
+```bash
+export NVIDIA_API_KEY=...            # never commit; see .env.example
+source .venv/bin/activate
+LLM_BACKEND=nim QSET=v2 python scripts/eval_e2e.py naive   # also: contextual crag crag2 graphrag (resumable)
+LLM_BACKEND=nim QSET=v2 JUDGE_OWNER=1 python scripts/judge_nim.py naive 1   # JUDGE_PREFIX=m restricts judging to the multi-hop subset
+python scripts/summarize_nim.py      # -> results/nim/e2e_table.md, summary.json
+python scripts/qdrant_vs_faiss.py    # -> results/qdrant_vs_faiss.json
+```
+Wrap-up chains used: `scripts/judge_pass1.sh`, `scripts/judge_multihop.sh`.
