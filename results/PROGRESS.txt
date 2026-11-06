@@ -5,3 +5,5 @@
 2026-11-02 16:41 IST: NIM judge pass 1/3 done for naive (47 parsed verdicts).
 2026-11-02 16:49 IST: NIM judge pass 1/3 done for contextual (48 parsed verdicts).
 2026-11-02 16:53 IST: Added 35 agent-authored questions (25 multi-hop, 10 low-overlap paraphrase; evidence verified verbatim) -> data/questions_v2.json (83). Added CRAG v2 (strict per-chunk 0-2 grading + sufficiency check + decomposition rewrite). Extension runs started.
+2026-11-02 17:12 IST: NIM generation finished for crag (48/48 answers).
+2026-11-02 17:20 IST: crag generation 48/48 (2 rewrites, 2 abstentions); partial NIM results + Qdrant-vs-FAISS written to RESULTS.md; extension/judge chain still running.

@@ -282,16 +282,16 @@
  "crag|original48": {
   "pipeline": "crag",
   "subset": "original48",
-  "n": 33,
+  "n": 48,
   "n_judged": 0,
   "trials_per_q": null,
   "r5_all": [
-   0.9696969696969697,
-   0.9090909090909091,
+   0.9791666666666666,
+   0.9375,
    1.0
   ],
-  "hop_r5": 0.9696969696969697,
-  "mrr": 0.9595959595959597,
+  "hop_r5": 0.9791666666666666,
+  "mrr": 0.9722222222222223,
   "judge_correct": null,
   "judge_faithful": null,
   "relevance": null,
@@ -307,20 +307,20 @@
   },
   "unanimous_correct": null,
   "token_f1": [
-   0.43505341616093096,
-   0.3784224999338987,
-   0.4877266438346862
+   0.44677082248676675,
+   0.39697247063454977,
+   0.49463048716616337
   ],
   "keys_in_answer": [
-   0.8484848484848485,
-   0.7272727272727273,
-   0.9696969696969697
+   0.8958333333333334,
+   0.7916666666666666,
+   0.9791666666666666
   ],
   "judge_keys_agreement": null,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 0,
-  "p50_s": 48.93042172699643,
-  "p95_s": 169.41139159460724,
+  "p50_s": 43.94112055000733,
+  "p95_s": 164.50651957495938,
   "idk": 2,
   "rewrites": 2,
   "abstentions": 2,
@@ -331,16 +331,16 @@
  "crag|all": {
   "pipeline": "crag",
   "subset": "all",
-  "n": 33,
+  "n": 48,
   "n_judged": 0,
   "trials_per_q": null,
   "r5_all": [
-   0.9696969696969697,
-   0.9090909090909091,
+   0.9791666666666666,
+   0.9375,
    1.0
   ],
-  "hop_r5": 0.9696969696969697,
-  "mrr": 0.9595959595959597,
+  "hop_r5": 0.9791666666666666,
+  "mrr": 0.9722222222222223,
   "judge_correct": null,
   "judge_faithful": null,
   "relevance": null,
@@ -356,23 +356,227 @@
   },
   "unanimous_correct": null,
   "token_f1": [
-   0.43505341616093096,
-   0.37928717955825325,
-   0.4903691224457126
+   0.44677082248676675,
+   0.39710812541199053,
+   0.4962729468602147
   ],
   "keys_in_answer": [
-   0.8484848484848485,
-   0.7272727272727273,
-   0.9696969696969697
+   0.8958333333333334,
+   0.7916666666666666,
+   0.9791666666666666
   ],
   "judge_keys_agreement": null,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 0,
-  "p50_s": 48.93042172699643,
-  "p95_s": 169.41139159460724,
+  "p50_s": 43.94112055000733,
+  "p95_s": 164.50651957495938,
   "idk": 2,
   "rewrites": 2,
   "abstentions": 2,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "crag2|original48": {
+  "pipeline": "crag2",
+  "subset": "original48",
+  "n": 5,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hop_r5": 1.0,
+  "mrr": 1.0,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.44475524475524475,
+   0.2159090909090909,
+   0.6540384615384605
+  ],
+  "keys_in_answer": [
+   0.8,
+   0.4,
+   1.0
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 153.0258798769937,
+  "p95_s": 350.81066573240093,
+  "idk": 1,
+  "rewrites": 2,
+  "abstentions": 1,
+  "actions": {
+   "correct": 3,
+   "ambiguous": 0,
+   "incorrect": 2
+  },
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "crag2|all": {
+  "pipeline": "crag2",
+  "subset": "all",
+  "n": 5,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hop_r5": 1.0,
+  "mrr": 1.0,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.44475524475524475,
+   0.2159090909090909,
+   0.6540384615384605
+  ],
+  "keys_in_answer": [
+   0.8,
+   0.4,
+   1.0
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 153.0258798769937,
+  "p95_s": 350.81066573240093,
+  "idk": 1,
+  "rewrites": 2,
+  "abstentions": 1,
+  "actions": {
+   "correct": 3,
+   "ambiguous": 0,
+   "incorrect": 2
+  },
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "graphrag|original48": {
+  "pipeline": "graphrag",
+  "subset": "original48",
+  "n": 5,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hop_r5": 1.0,
+  "mrr": 0.7,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.5247552447552447,
+   0.4009090909090909,
+   0.6615384615384615
+  ],
+  "keys_in_answer": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 14.288563238005736,
+  "p95_s": 36.92440807960811,
+  "idk": 0,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "graphrag|all": {
+  "pipeline": "graphrag",
+  "subset": "all",
+  "n": 5,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hop_r5": 1.0,
+  "mrr": 0.7,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.5247552447552447,
+   0.4009090909090909,
+   0.6665384615384615
+  ],
+  "keys_in_answer": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 14.288563238005736,
+  "p95_s": 36.92440807960811,
+  "idk": 0,
+  "rewrites": null,
+  "abstentions": null,
   "actions": null,
   "generator": "nvidia/nemotron-3-ultra-550b-a55b",
   "judge": null
