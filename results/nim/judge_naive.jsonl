@@ -77,3 +77,8 @@
 {"qid": "p04", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
 {"qid": "m04", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
 {"qid": "p02", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "m15", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": false, "correct": null, "faithful": null, "relevance": null, "error": "NIM call failed: HTTPError: status 429"}
+{"qid": "m24", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": false, "correct": null, "faithful": null, "relevance": null, "error": "Expecting property name enclosed in double quotes: line 1 column 15 (char 14)"}
+{"qid": "m20", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "m09", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": false, "relevance": 5.0}
+{"qid": "m22", "trial": 0, "pipeline": "naive", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
