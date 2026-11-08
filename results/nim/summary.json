@@ -69,25 +69,25 @@
   "generator": "nvidia/nemotron-3-ultra-550b-a55b",
   "judge": "mistralai/mistral-large-4-1t-a52b"
  },
- "naive|all": {
+ "naive|multihop": {
   "pipeline": "naive",
-  "subset": "all",
-  "n": 48,
-  "n_judged": 47,
+  "subset": "multihop",
+  "n": 25,
+  "n_judged": 17,
   "trials_per_q": [
    1,
    1
   ],
   "r5_all": [
-   0.9791666666666666,
-   0.9375,
-   1.0
+   0.56,
+   0.36,
+   0.76
   ],
-  "hop_r5": 0.9791666666666666,
-  "mrr": 0.920138888888889,
+  "hop_r5": 0.76,
+  "mrr": 0.7824444444444444,
   "judge_correct": [
-   0.9787234042553191,
-   0.9361702127659575,
+   0.8823529411764706,
+   0.7058823529411765,
    1.0
   ],
   "judge_faithful": [
@@ -96,19 +96,19 @@
    1.0
   ],
   "relevance": [
-   4.914893617021277,
-   4.74468085106383,
+   4.529411764705882,
+   3.823529411764706,
    5.0
   ],
   "trial_means": {
    "correct": [
-    0.9787234042553191
+    0.8823529411764706
    ],
    "faithful": [
     1.0
    ],
    "relevance": [
-    4.914893617021277
+    4.529411764705882
    ]
   },
   "trial_std": {
@@ -118,21 +118,161 @@
   },
   "unanimous_correct": 1.0,
   "token_f1": [
-   0.4143482859088509,
-   0.35839190825174283,
-   0.4715906664750511
+   0.40279500153229736,
+   0.3122891160769487,
+   0.4896153463251987
   ],
   "keys_in_answer": [
-   0.9166666666666666,
-   0.8333333333333334,
-   0.9791666666666666
+   0.72,
+   0.56,
+   0.88
   ],
-  "judge_keys_agreement": 0.9574468085106383,
+  "judge_keys_agreement": 1.0,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 10.56893688501441,
+  "p95_s": 64.10145749339124,
+  "idk": 5,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "naive|paraphrase": {
+  "pipeline": "naive",
+  "subset": "paraphrase",
+  "n": 10,
+  "n_judged": 7,
+  "trials_per_q": [
+   1,
+   1
+  ],
+  "r5_all": [
+   0.9,
+   0.7,
+   1.0
+  ],
+  "hop_r5": 0.9,
+  "mrr": 0.8099999999999999,
+  "judge_correct": [
+   0.8571428571428571,
+   0.5714285714285714,
+   1.0
+  ],
+  "judge_faithful": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "relevance": [
+   4.428571428571429,
+   3.2857142857142856,
+   5.0
+  ],
+  "trial_means": {
+   "correct": [
+    0.8571428571428571
+   ],
+   "faithful": [
+    1.0
+   ],
+   "relevance": [
+    4.428571428571429
+   ]
+  },
+  "trial_std": {
+   "correct": 0.0,
+   "faithful": 0.0,
+   "relevance": 0.0
+  },
+  "unanimous_correct": 1.0,
+  "token_f1": [
+   0.3437795245689982,
+   0.24109262740183796,
+   0.4434197710184549
+  ],
+  "keys_in_answer": [
+   0.9,
+   0.7,
+   1.0
+  ],
+  "judge_keys_agreement": 1.0,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 8.989274650492007,
+  "p95_s": 183.2294189803532,
+  "idk": 1,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "naive|all": {
+  "pipeline": "naive",
+  "subset": "all",
+  "n": 83,
+  "n_judged": 71,
+  "trials_per_q": [
+   1,
+   1
+  ],
+  "r5_all": [
+   0.8433734939759037,
+   0.7590361445783133,
+   0.9156626506024096
+  ],
+  "hop_r5": 0.9036144578313253,
+  "mrr": 0.8653949129852745,
+  "judge_correct": [
+   0.9436619718309859,
+   0.8873239436619719,
+   0.9859154929577465
+  ],
+  "judge_faithful": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "relevance": [
+   4.774647887323944,
+   4.549295774647887,
+   4.943661971830986
+  ],
+  "trial_means": {
+   "correct": [
+    0.9436619718309859
+   ],
+   "faithful": [
+    1.0
+   ],
+   "relevance": [
+    4.774647887323944
+   ]
+  },
+  "trial_std": {
+   "correct": 0.0,
+   "faithful": 0.0,
+   "relevance": 0.0
+  },
+  "unanimous_correct": 1.0,
+  "token_f1": [
+   0.40236612057376214,
+   0.35841011087026,
+   0.44867836958702345
+  ],
+  "keys_in_answer": [
+   0.8554216867469879,
+   0.7710843373493976,
+   0.927710843373494
+  ],
+  "judge_keys_agreement": 0.971830985915493,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 2,
-  "p50_s": 4.661506288997771,
-  "p95_s": 8.799380745307278,
-  "idk": 2,
+  "p50_s": 5.564748426011647,
+  "p95_s": 29.1041432103083,
+  "idk": 8,
   "rewrites": null,
   "abstentions": null,
   "actions": null,
@@ -189,8 +329,8 @@
   "unanimous_correct": 1.0,
   "token_f1": [
    0.4225315371261578,
-   0.3704224502403198,
-   0.4729686069094448
+   0.3748042790265362,
+   0.4721110403238402
   ],
   "keys_in_answer": [
    0.9166666666666666,
@@ -209,22 +349,120 @@
   "generator": "nvidia/nemotron-3-ultra-550b-a55b",
   "judge": "mistralai/mistral-large-4-1t-a52b"
  },
- "contextual|all": {
+ "contextual|multihop": {
   "pipeline": "contextual",
-  "subset": "all",
-  "n": 48,
-  "n_judged": 48,
-  "trials_per_q": [
-   1,
-   1
+  "subset": "multihop",
+  "n": 25,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.6,
+   0.4,
+   0.8
   ],
+  "hop_r5": 0.78,
+  "mrr": 0.8977777777777777,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.3891745689722342,
+   0.2914964729952829,
+   0.49282200950596894
+  ],
+  "keys_in_answer": [
+   0.68,
+   0.48,
+   0.84
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 9.894911450013751,
+  "p95_s": 21.78572637340983,
+  "idk": 5,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "contextual|paraphrase": {
+  "pipeline": "contextual",
+  "subset": "paraphrase",
+  "n": 10,
+  "n_judged": 0,
+  "trials_per_q": null,
   "r5_all": [
    1.0,
    1.0,
    1.0
   ],
   "hop_r5": 1.0,
-  "mrr": 0.9305555555555555,
+  "mrr": 0.8,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.36875510454457816,
+   0.28389049546944284,
+   0.46032617382617375
+  ],
+  "keys_in_answer": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 5.700893270986853,
+  "p95_s": 12.327824814246558,
+  "idk": 0,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": "mistralai/mistral-large-4-1t-a52b"
+ },
+ "contextual|all": {
+  "pipeline": "contextual",
+  "subset": "all",
+  "n": 83,
+  "n_judged": 48,
+  "trials_per_q": [
+   1,
+   1
+  ],
+  "r5_all": [
+   0.8795180722891566,
+   0.8072289156626506,
+   0.9397590361445783
+  ],
+  "hop_r5": 0.9337349397590361,
+  "mrr": 0.9049531459170014,
   "judge_correct": [
    0.9791666666666666,
    0.9375,
@@ -258,21 +496,21 @@
   },
   "unanimous_correct": 1.0,
   "token_f1": [
-   0.4225315371261578,
-   0.3744295057376762,
-   0.4690544544205293
+   0.40600516929888214,
+   0.3630627328922403,
+   0.45000003066918504
   ],
   "keys_in_answer": [
-   0.9166666666666666,
-   0.8333333333333334,
-   0.9791666666666666
+   0.8554216867469879,
+   0.7831325301204819,
+   0.927710843373494
   ],
   "judge_keys_agreement": 0.9375,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 3,
-  "p50_s": 6.649583046499174,
-  "p95_s": 18.168447170296705,
-  "idk": 1,
+  "p50_s": 7.674443192983745,
+  "p95_s": 19.36594301700239,
+  "idk": 6,
   "rewrites": null,
   "abstentions": null,
   "actions": null,
@@ -308,12 +546,12 @@
   "unanimous_correct": null,
   "token_f1": [
    0.44677082248676675,
-   0.39697247063454977,
-   0.49463048716616337
+   0.40012207444204834,
+   0.49451951376886055
   ],
   "keys_in_answer": [
    0.8958333333333334,
-   0.7916666666666666,
+   0.8125,
    0.9791666666666666
   ],
   "judge_keys_agreement": null,
@@ -324,6 +562,104 @@
   "idk": 2,
   "rewrites": 2,
   "abstentions": 2,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "crag|multihop": {
+  "pipeline": "crag",
+  "subset": "multihop",
+  "n": 25,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.68,
+   0.52,
+   0.84
+  ],
+  "hop_r5": 0.82,
+  "mrr": 0.8737142857142857,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.4073299055489881,
+   0.3111042920751113,
+   0.49404284984362223
+  ],
+  "keys_in_answer": [
+   0.76,
+   0.6,
+   0.92
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 31.516166728019016,
+  "p95_s": 114.75913175979511,
+  "idk": 4,
+  "rewrites": 7,
+  "abstentions": 3,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "crag|paraphrase": {
+  "pipeline": "crag",
+  "subset": "paraphrase",
+  "n": 10,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.9,
+   0.7,
+   1.0
+  ],
+  "hop_r5": 0.9,
+  "mrr": 0.9111111111111111,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.3475534991324465,
+   0.2370647773279352,
+   0.4529708887603624
+  ],
+  "keys_in_answer": [
+   0.9,
+   0.7,
+   1.0
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 32.836114262012416,
+  "p95_s": 1079.6108334661849,
+  "idk": 1,
+  "rewrites": 2,
+  "abstentions": 1,
   "actions": null,
   "generator": "nvidia/nemotron-3-ultra-550b-a55b",
   "judge": null
@@ -331,16 +667,16 @@
  "crag|all": {
   "pipeline": "crag",
   "subset": "all",
-  "n": 48,
+  "n": 83,
   "n_judged": 0,
   "trials_per_q": null,
   "r5_all": [
-   0.9791666666666666,
-   0.9375,
-   1.0
+   0.8795180722891566,
+   0.8072289156626506,
+   0.9518072289156626
   ],
-  "hop_r5": 0.9791666666666666,
-  "mrr": 0.9722222222222223,
+  "hop_r5": 0.9216867469879518,
+  "mrr": 0.9351883725377702,
   "judge_correct": null,
   "judge_faithful": null,
   "relevance": null,
@@ -356,23 +692,23 @@
   },
   "unanimous_correct": null,
   "token_f1": [
-   0.44677082248676675,
-   0.39710812541199053,
-   0.4962729468602147
+   0.42293713384836107,
+   0.38064690231428483,
+   0.4646996291628806
   ],
   "keys_in_answer": [
-   0.8958333333333334,
-   0.7916666666666666,
-   0.9791666666666666
+   0.8554216867469879,
+   0.7710843373493976,
+   0.927710843373494
   ],
   "judge_keys_agreement": null,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 0,
-  "p50_s": 43.94112055000733,
-  "p95_s": 164.50651957495938,
-  "idk": 2,
-  "rewrites": 2,
-  "abstentions": 2,
+  "p50_s": 39.561757974996,
+  "p95_s": 234.2416914632102,
+  "idk": 7,
+  "rewrites": 11,
+  "abstentions": 6,
   "actions": null,
   "generator": "nvidia/nemotron-3-ultra-550b-a55b",
   "judge": null
@@ -380,7 +716,7 @@
  "crag2|original48": {
   "pipeline": "crag2",
   "subset": "original48",
-  "n": 5,
+  "n": 48,
   "n_judged": 0,
   "trials_per_q": null,
   "r5_all": [
@@ -405,27 +741,133 @@
   },
   "unanimous_correct": null,
   "token_f1": [
-   0.44475524475524475,
-   0.2159090909090909,
-   0.6540384615384605
+   0.41149060437469887,
+   0.35260902076473866,
+   0.46430391444855457
   ],
   "keys_in_answer": [
-   0.8,
-   0.4,
+   0.875,
+   0.7708333333333334,
+   0.9583333333333334
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 50.04992750500969,
+  "p95_s": 357.50757606095203,
+  "idk": 4,
+  "rewrites": 8,
+  "abstentions": 4,
+  "actions": {
+   "correct": 40,
+   "ambiguous": 0,
+   "incorrect": 8
+  },
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "crag2|multihop": {
+  "pipeline": "crag2",
+  "subset": "multihop",
+  "n": 25,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.68,
+   0.48,
+   0.84
+  ],
+  "hop_r5": 0.82,
+  "mrr": 0.8524444444444444,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.34868007109710547,
+   0.2491652261948854,
+   0.4518640908768913
+  ],
+  "keys_in_answer": [
+   0.64,
+   0.44,
+   0.84
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 35.4403587590059,
+  "p95_s": 333.15729972639815,
+  "idk": 7,
+  "rewrites": 8,
+  "abstentions": 4,
+  "actions": {
+   "correct": 17,
+   "ambiguous": 1,
+   "incorrect": 7
+  },
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "crag2|paraphrase": {
+  "pipeline": "crag2",
+  "subset": "paraphrase",
+  "n": 10,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "hop_r5": 1.0,
+  "mrr": 1.0,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.37421631000578365,
+   0.27962839791787153,
+   0.4691611721611722
+  ],
+  "keys_in_answer": [
+   1.0,
+   1.0,
    1.0
   ],
   "judge_keys_agreement": null,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 0,
-  "p50_s": 153.0258798769937,
-  "p95_s": 350.81066573240093,
-  "idk": 1,
-  "rewrites": 2,
-  "abstentions": 1,
+  "p50_s": 36.038494492997415,
+  "p95_s": 77.45644581760129,
+  "idk": 0,
+  "rewrites": 1,
+  "abstentions": 0,
   "actions": {
-   "correct": 3,
+   "correct": 9,
    "ambiguous": 0,
-   "incorrect": 2
+   "incorrect": 1
   },
   "generator": "nvidia/nemotron-3-ultra-550b-a55b",
   "judge": null
@@ -433,16 +875,16 @@
  "crag2|all": {
   "pipeline": "crag2",
   "subset": "all",
-  "n": 5,
+  "n": 83,
   "n_judged": 0,
   "trials_per_q": null,
   "r5_all": [
-   1.0,
-   1.0,
-   1.0
+   0.9036144578313253,
+   0.8433734939759037,
+   0.963855421686747
   ],
-  "hop_r5": 1.0,
-  "mrr": 1.0,
+  "hop_r5": 0.9457831325301205,
+  "mrr": 0.9555555555555555,
   "judge_correct": null,
   "judge_faithful": null,
   "relevance": null,
@@ -458,27 +900,27 @@
   },
   "unanimous_correct": null,
   "token_f1": [
-   0.44475524475524475,
-   0.2159090909090909,
-   0.6540384615384605
+   0.3880808902104941,
+   0.3443557233993917,
+   0.433764871040216
   ],
   "keys_in_answer": [
-   0.8,
-   0.4,
-   1.0
+   0.8192771084337349,
+   0.7349397590361446,
+   0.8918674698795164
   ],
   "judge_keys_agreement": null,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 0,
-  "p50_s": 153.0258798769937,
-  "p95_s": 350.81066573240093,
-  "idk": 1,
-  "rewrites": 2,
-  "abstentions": 1,
+  "p50_s": 43.304716236001696,
+  "p95_s": 334.23317096369857,
+  "idk": 11,
+  "rewrites": 17,
+  "abstentions": 8,
   "actions": {
-   "correct": 3,
-   "ambiguous": 0,
-   "incorrect": 2
+   "correct": 66,
+   "ambiguous": 1,
+   "incorrect": 16
   },
   "generator": "nvidia/nemotron-3-ultra-550b-a55b",
   "judge": null
@@ -486,15 +928,113 @@
  "graphrag|original48": {
   "pipeline": "graphrag",
   "subset": "original48",
-  "n": 5,
+  "n": 48,
   "n_judged": 0,
   "trials_per_q": null,
   "r5_all": [
-   1.0,
-   1.0,
+   0.9583333333333334,
+   0.8958333333333334,
    1.0
   ],
-  "hop_r5": 1.0,
+  "hop_r5": 0.9583333333333334,
+  "mrr": 0.8559027777777778,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.401866538210385,
+   0.34873042262300685,
+   0.45013010644541224
+  ],
+  "keys_in_answer": [
+   0.8541666666666666,
+   0.75,
+   0.9375
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 11.330973474498023,
+  "p95_s": 135.2605153923454,
+  "idk": 3,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "graphrag|multihop": {
+  "pipeline": "graphrag",
+  "subset": "multihop",
+  "n": 25,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.4,
+   0.2,
+   0.6
+  ],
+  "hop_r5": 0.68,
+  "mrr": 0.73,
+  "judge_correct": null,
+  "judge_faithful": null,
+  "relevance": null,
+  "trial_means": {
+   "correct": [],
+   "faithful": [],
+   "relevance": []
+  },
+  "trial_std": {
+   "correct": NaN,
+   "faithful": NaN,
+   "relevance": NaN
+  },
+  "unanimous_correct": null,
+  "token_f1": [
+   0.3321504946722338,
+   0.22669432832041528,
+   0.44280226477617773
+  ],
+  "keys_in_answer": [
+   0.56,
+   0.36,
+   0.72
+  ],
+  "judge_keys_agreement": null,
+  "keys_but_judged_wrong": 0,
+  "judged_right_without_keys": 0,
+  "p50_s": 26.7768058910151,
+  "p95_s": 374.63216620941466,
+  "idk": 6,
+  "rewrites": null,
+  "abstentions": null,
+  "actions": null,
+  "generator": "nvidia/nemotron-3-ultra-550b-a55b",
+  "judge": null
+ },
+ "graphrag|paraphrase": {
+  "pipeline": "graphrag",
+  "subset": "paraphrase",
+  "n": 10,
+  "n_judged": 0,
+  "trials_per_q": null,
+  "r5_all": [
+   0.8,
+   0.5,
+   1.0
+  ],
+  "hop_r5": 0.8,
   "mrr": 0.7,
   "judge_correct": null,
   "judge_faithful": null,
@@ -511,21 +1051,21 @@
   },
   "unanimous_correct": null,
   "token_f1": [
-   0.5247552447552447,
-   0.4009090909090909,
-   0.6615384615384615
+   0.30886724386724385,
+   0.17887445887445885,
+   0.4355427489177489
   ],
   "keys_in_answer": [
-   1.0,
-   1.0,
+   0.8,
+   0.5,
    1.0
   ],
   "judge_keys_agreement": null,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 0,
-  "p50_s": 14.288563238005736,
-  "p95_s": 36.92440807960811,
-  "idk": 0,
+  "p50_s": 6.258091067982605,
+  "p95_s": 12.467675163848613,
+  "idk": 2,
   "rewrites": null,
   "abstentions": null,
   "actions": null,
@@ -535,16 +1075,16 @@
  "graphrag|all": {
   "pipeline": "graphrag",
   "subset": "all",
-  "n": 5,
+  "n": 83,
   "n_judged": 0,
   "trials_per_q": null,
   "r5_all": [
-   1.0,
-   1.0,
-   1.0
+   0.7710843373493976,
+   0.6746987951807228,
+   0.8554216867469879
   ],
-  "hop_r5": 1.0,
-  "mrr": 0.7,
+  "hop_r5": 0.8554216867469879,
+  "mrr": 0.7991967871485943,
   "judge_correct": null,
   "judge_faithful": null,
   "relevance": null,
@@ -560,21 +1100,21 @@
   },
   "unanimous_correct": null,
   "token_f1": [
-   0.5247552447552447,
-   0.4009090909090909,
-   0.6665384615384615
+   0.3696629956575514,
+   0.32177401155431934,
+   0.4187910274348638
   ],
   "keys_in_answer": [
-   1.0,
-   1.0,
-   1.0
+   0.7590361445783133,
+   0.6626506024096386,
+   0.8433734939759037
   ],
   "judge_keys_agreement": null,
   "keys_but_judged_wrong": 0,
   "judged_right_without_keys": 0,
-  "p50_s": 14.288563238005736,
-  "p95_s": 36.92440807960811,
-  "idk": 0,
+  "p50_s": 12.468613654011278,
+  "p95_s": 196.40369815660503,
+  "idk": 11,
   "rewrites": null,
   "abstentions": null,
   "actions": null,

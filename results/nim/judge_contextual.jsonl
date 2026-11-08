@@ -80,3 +80,4 @@
 {"qid": "p05", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
 {"qid": "p02", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
 {"qid": "p09", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "p08", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
