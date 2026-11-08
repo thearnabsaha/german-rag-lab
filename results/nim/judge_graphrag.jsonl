@@ -33,3 +33,5 @@
 {"qid": "p06", "trial": 0, "pipeline": "graphrag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
 {"qid": "p10", "trial": 0, "pipeline": "graphrag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
 {"qid": "p04", "trial": 0, "pipeline": "graphrag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "m11", "trial": 0, "pipeline": "graphrag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "m01", "trial": 0, "pipeline": "graphrag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": false, "correct": null, "faithful": null, "relevance": null, "error": "Expecting value: line 1 column 1 (char 0)"}

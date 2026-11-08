@@ -81,3 +81,7 @@
 {"qid": "p02", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
 {"qid": "p09", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
 {"qid": "p08", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "m17", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "m15", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "m09", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": false, "correct": null, "faithful": null, "relevance": null, "error": "Expecting value: line 1 column 1 (char 0)"}
+{"qid": "m07", "trial": 0, "pipeline": "contextual", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": false, "correct": null, "faithful": null, "relevance": null, "error": "Expecting value: line 1 column 1 (char 0)"}

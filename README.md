@@ -26,4 +26,4 @@ LLM_BACKEND=nim QSET=v2 JUDGE_OWNER=1 python scripts/judge_nim.py naive 1   # JU
 python scripts/summarize_nim.py      # -> results/nim/e2e_table.md, summary.json
 python scripts/qdrant_vs_faiss.py    # -> results/qdrant_vs_faiss.json
 ```
-Wrap-up chains used: `scripts/judge_pass1.sh`, `scripts/judge_multihop.sh`.
+Wrap-up chains used: `scripts/judge_pass1.sh`, `scripts/judge_multihop.sh`. Common-subset judge table: `python scripts/common_subset.py` -> results/nim/common_subset.md
