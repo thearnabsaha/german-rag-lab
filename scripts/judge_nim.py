@@ -5,8 +5,9 @@ sys.path.insert(0, "src"); import llm
 if os.environ.get("JUDGE_OWNER") != "1": sys.exit("judging is driven by scripts/judge_chain_nim.sh (JUDGE_OWNER=1)")
 name = sys.argv[1]; TRIALS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 chunks = {c["id"]: c["text"] for c in json.load(open("data/chunks.json"))}
-Q = {q["qid"]: q for q in json.load(open("data/questions_v2.json"))}
-gen = [json.loads(l) for l in open(f"results/nim/e2e_{name}.jsonl")]
+V3 = os.environ.get("QSET") == "v3"; D = "results/nim_v3" if V3 else "results/nim"
+Q = {q["qid"]: q for q in json.load(open("data/questions_v3.json" if V3 else "data/questions_v2.json"))}
+gen = [json.loads(l) for l in open(f"{D}/e2e_{name}.jsonl")]
 if os.environ.get("JUDGE_PREFIX"): gen = [g for g in gen if g["qid"].startswith(os.environ["JUDGE_PREFIX"])]  # wrap-up: judge a fixed subset only
 PROMPT = """Du bist ein strenger, fairer Prüfer für ein Frage-Antwort-System. Bewerte die Systemantwort nach drei Kriterien.
 Frage: {q}
@@ -19,8 +20,9 @@ Kriterien:
 - correct: 1, wenn die Systemantwort inhaltlich mit der Referenzantwort übereinstimmt (andere Formulierung oder zusätzliche korrekte Details sind erlaubt), sonst 0.
 - faithful: 1, wenn jede Aussage der Systemantwort durch den Kontext gestützt ist, sonst 0. Eine Antwort wie "Ich weiß es nicht" gilt als faithful.
 - relevance: 1-5, wie direkt die Systemantwort die Frage beantwortet (5 = vollständig und direkt, 1 = beantwortet die Frage nicht).
+- Unbeantwortbare Fragen: Wenn die Referenzantwort sagt, dass die Information nicht in den Dokumenten enthalten ist, ist correct=1 NUR wenn das System sich enthält (z. B. "Ich weiß es nicht"); jede konkrete Antwort ist dann correct=0. Bei beantwortbaren Fragen ist eine Enthaltung correct=0.
 Gib nur JSON zurück: {{"correct": 0 oder 1, "faithful": 0 oder 1, "relevance": 1-5}}"""
-out = f"results/nim/judge_{name}.jsonl"
+out = f"{D}/judge_{name}.jsonl"
 done = {(r["qid"], r["trial"]) for r in map(json.loads, open(out)) if r["parsed"]} if os.path.exists(out) else set()
 jobs = [(g, t) for t in range(TRIALS) for g in gen if (g["qid"], t) not in done]
 def work(gt):

@@ -139,3 +139,38 @@ def crag2(S, q, k=5):
     tr["n_relevant"] = len(rel)
     ranked = rel + [i for i in r if i not in rel]
     return dict(ranked=ranked[:10], context_ids=rel, answer=answer(q, rel, S.text), trace=tr)
+
+# GraphRAG global route (Edge et al. 2024, simplified): map over the top-3 Louvain community summaries (by embedding similarity to
+# the query), each with its 2 best member chunks -> partial answers; reduce = a final answer over the partial answers.
+MAP_P = """Community-Zusammenfassung:
+{s}
+
+Auszüge:
+{ctx}
+
+Frage: {q}
+Nenne alle Fakten aus diesem Material, die zur Beantwortung beitragen (Stichpunkte). Wenn nichts passt, antworte "keine"."""
+RED_P = """Teilantworten aus verschiedenen Themenbereichen eines Dokumentkorpus:
+{parts}
+
+Frage: {q}
+Fasse zu einer kurzen, vollständigen Antwort zusammen (Aufzählungen vollständig, ggf. zusammenrechnen). Wenn die Teilantworten nichts Passendes enthalten, antworte "Ich weiß es nicht."
+Antwort:"""
+def graphrag_global(S, G, q, k=5, top_c=3):
+    qv = R.embed([q], "query"); dense = dict(S.dense.search(q, len(S.ids), qv=qv))
+    sims = G.sum_vec @ qv[0]; cids = [G.sum_ids[j] for j in np.argsort(-sims)[:top_c]]
+    comm_chunks = {}
+    for c in G.comms:
+        if c["id"] in cids:
+            cs = {ch for e in c["entities"] for ch in G.ent2chunks.get(e, [])}
+            comm_chunks[c["id"]] = sorted(cs, key=lambda x: -dense.get(x, 0))
+    parts, used = [], []
+    for cid in cids:
+        top = comm_chunks.get(cid, [])[:2]; used += top
+        ctx = "\n\n".join(f"[{n+1}] {S.text[i][:900]}" for n, i in enumerate(top))
+        try: parts.append(generate(MAP_P.format(s=G.csum[cid][:1500], ctx=ctx, q=q), max_tokens=200))
+        except Exception: pass
+    ans = generate(RED_P.format(parts="\n\n".join(f"- Bereich {n+1}: {p}" for n, p in enumerate(parts)), q=q), max_tokens=120) if parts else "Ich weiß es nicht."
+    used = list(dict.fromkeys(used))
+    ranked = used + [c for c, _ in sorted(dense.items(), key=lambda x: -x[1]) if c not in used]
+    return dict(ranked=ranked[:10], context_ids=used, answer=ans, trace={"route": "global", "communities": cids})
