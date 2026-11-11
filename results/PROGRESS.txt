@@ -20,3 +20,4 @@
 2026-11-03 00:01 IST: Final: judging stopped; common judged subset N=30; RESULTS/DECISIONS/README finalized.
 2026-11-03 00:15 IST: Phase 3 started: v3 set (67 q) frozen in 79c1943 (sha256 ae7e5b3e…); 5 pipelines running in parallel.
 2026-11-03 00:27 IST: v3 generation finished for contextual (67/67 answers).
+2026-11-03 00:28 IST: v3 generation finished for naive (67/67 answers).
