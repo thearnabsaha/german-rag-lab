@@ -12,7 +12,7 @@ def fmt(x):
 S, out = {}, ["# Phase 3 – hard set v3 (67 q, sha256 ae7e5b3e…)\n"]
 for p in P:
     E = {r["qid"]: r for r in load(f"results/nim_v3/e2e_{p}.jsonl")}
-    J = {r["qid"]: r for r in load(f"results/nim_v3/judge_{p}.jsonl") if r.get("parsed") and r["trial"] == 1}
+    J = {r["qid"]: r for r in load(f"results/nim_v3/judge_{p}.jsonl") if r.get("parsed") and r["trial"] == 0}
     rows = {}
     for t in TYPES + ["ALL", "ANSWERABLE"]:
         qs = [q for q in E if (t == "ALL" or (t == "ANSWERABLE" and Q[q]["answerable"]) or Q[q]["type"] == t)]
@@ -36,7 +36,7 @@ out += ["\n## Triggers / coverage\n", "| pipeline | generated | judged | rewrite
 for p in P:
     t = S[p]["triggers"]; out.append(f"| {p} | {S[p]['n_gen']} | {S[p]['n_judged']} | {t['rewrites']} | {t['fallback_or_abstain']} | {t['abstain_answers']} | {t['global_route']} |")
 # paired naive vs others on commonly judged questions
-J = {p: {r["qid"]: r for r in load(f"results/nim_v3/judge_{p}.jsonl") if r.get("parsed") and r["trial"] == 1} for p in P}
+J = {p: {r["qid"]: r for r in load(f"results/nim_v3/judge_{p}.jsonl") if r.get("parsed") and r["trial"] == 0} for p in P}
 common = sorted(set.intersection(*[set(J[p]) for p in P]))
 out += [f"\n## Paired comparison vs naive on questions judged for all 5 pipelines (N={len(common)})\n", "| pipeline | acc | diff vs naive [95% CI] |", "|---|---|---|"]
 rng = np.random.default_rng(42)

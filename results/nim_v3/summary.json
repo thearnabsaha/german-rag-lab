@@ -1,0 +1,422 @@
+{
+ "naive": {
+  "triggers": {
+   "rewrites": 0,
+   "fallback_or_abstain": 0,
+   "abstain_answers": 2,
+   "global_route": 0
+  },
+  "n_gen": 3,
+  "n_judged": 0,
+  "rows": {
+   "multihop2": {
+    "r5_all": 0.3333333333333333,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 0.6666666666666666,
+    "n": 3
+   },
+   "multihop3": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "comparison": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "aggregation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "negation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "paraphrase": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "unanswerable": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "ALL": {
+    "r5_all": 0.3333333333333333,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 0.6666666666666666,
+    "n": 3
+   },
+   "ANSWERABLE": {
+    "r5_all": 0.3333333333333333,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 0.6666666666666666,
+    "n": 3
+   }
+  }
+ },
+ "contextual": {
+  "triggers": {
+   "rewrites": 0,
+   "fallback_or_abstain": 0,
+   "abstain_answers": 0,
+   "global_route": 0
+  },
+  "n_gen": 1,
+  "n_judged": 0,
+  "rows": {
+   "multihop2": {
+    "r5_all": 1.0,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 0.0,
+    "n": 1
+   },
+   "multihop3": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "comparison": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "aggregation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "negation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "paraphrase": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "unanswerable": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "ALL": {
+    "r5_all": 1.0,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 0.0,
+    "n": 1
+   },
+   "ANSWERABLE": {
+    "r5_all": 1.0,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 0.0,
+    "n": 1
+   }
+  }
+ },
+ "crag": {
+  "triggers": {
+   "rewrites": 0,
+   "fallback_or_abstain": 0,
+   "abstain_answers": 0,
+   "global_route": 0
+  },
+  "n_gen": 0,
+  "n_judged": 0,
+  "rows": {
+   "multihop2": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "multihop3": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "comparison": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "aggregation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "negation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "paraphrase": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "unanswerable": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "ALL": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "ANSWERABLE": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   }
+  }
+ },
+ "crag2": {
+  "triggers": {
+   "rewrites": 0,
+   "fallback_or_abstain": 0,
+   "abstain_answers": 0,
+   "global_route": 0
+  },
+  "n_gen": 0,
+  "n_judged": 0,
+  "rows": {
+   "multihop2": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "multihop3": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "comparison": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "aggregation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "negation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "paraphrase": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "unanswerable": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "ALL": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "ANSWERABLE": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   }
+  }
+ },
+ "graphrag": {
+  "triggers": {
+   "rewrites": 0,
+   "fallback_or_abstain": 0,
+   "abstain_answers": 3,
+   "global_route": 0
+  },
+  "n_gen": 3,
+  "n_judged": 0,
+  "rows": {
+   "multihop2": {
+    "r5_all": 0.0,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 1.0,
+    "n": 3
+   },
+   "multihop3": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "comparison": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "aggregation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "negation": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "paraphrase": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "unanswerable": {
+    "r5_all": null,
+    "r5_any": null,
+    "acc": null,
+    "faith": null,
+    "abstain": null,
+    "n": 0
+   },
+   "ALL": {
+    "r5_all": 0.0,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 1.0,
+    "n": 3
+   },
+   "ANSWERABLE": {
+    "r5_all": 0.0,
+    "r5_any": 1.0,
+    "acc": null,
+    "faith": null,
+    "abstain": 1.0,
+    "n": 3
+   }
+  }
+ }
+}
