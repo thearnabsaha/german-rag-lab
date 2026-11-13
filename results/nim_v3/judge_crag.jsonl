@@ -1,0 +1,14 @@
+{"qid": "h2_01", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h2_02", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "h2_03", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h2_04", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h2_07", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h2_06", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "h2_09", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "h2_05", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h2_08", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h2_10", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h3_03", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h3_02", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": false, "faithful": true, "relevance": 1.0}
+{"qid": "h3_04", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
+{"qid": "h3_01", "trial": 0, "pipeline": "crag", "judge": "mistralai/mistral-large-4-1t-a52b", "seed": 1000, "temperature": 0.3, "parsed": true, "correct": true, "faithful": true, "relevance": 5.0}
