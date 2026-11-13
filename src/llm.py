@@ -23,7 +23,7 @@ def _extract_json(s):
     m = re.search(r"\{.*\}", s, re.S); return m.group(0) if m else s
 def _nim(prompt, model, max_tokens, json_mode, temperature=0, seed=42):
     msgs = [{"role": "user", "content": prompt + ("\nAntworte ausschließlich mit einem JSON-Objekt." if json_mode else "")}]
-    body = {"model": model, "messages": msgs, "temperature": temperature, "seed": seed, "max_tokens": max(max_tokens, 2048)}  # reasoning models spend tokens on reasoning_content
+    body = {"model": model, "messages": msgs, "temperature": temperature, "seed": seed, "max_tokens": max(max_tokens, int(os.environ.get("NIM_MIN_TOKENS", "2048")))}  # reasoning models spend tokens on reasoning_content
     for attempt in range(7):
         _rate_limit()
         try:

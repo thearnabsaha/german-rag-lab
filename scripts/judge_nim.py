@@ -1,6 +1,7 @@
 """LLM-as-judge (Zheng et al. 2023) with RAGAS-style criteria (Es et al. 2023) implemented as judge prompts (NOT the ragas library).
 Usage: LLM_BACKEND=nim python scripts/judge_nim.py <pipeline> [trials=3]. Resumable: results/nim/judge_<p>.jsonl keyed by (qid, trial)."""
 import json, sys, os, concurrent.futures as cf
+os.environ.setdefault("NIM_MIN_TOKENS", "8192")  # judge (mistral-large-4) reasoning can exhaust 2048 tokens -> empty content (finish_reason=length)
 sys.path.insert(0, "src"); import llm
 if os.environ.get("JUDGE_OWNER") != "1": sys.exit("judging is driven by scripts/judge_chain_nim.sh (JUDGE_OWNER=1)")
 name = sys.argv[1]; TRIALS = int(sys.argv[2]) if len(sys.argv) > 2 else 3

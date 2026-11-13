@@ -25,3 +25,4 @@
 2026-11-03 01:26 IST: v3 generation finished for crag (67/67 answers).
 2026-11-03 01:49 IST: v3 chains died and the box lost .venv; recreating venv, then relaunching (resumable).
 2026-11-03 14:10 IST: .venv recreated (python3.13, CPU torch, requirements.txt + de_core_news_sm); relaunching v3 chains for all 5 pipelines (resumable; crag2 generation 52/67, judging pending for all).
+2026-11-03 14:28 IST: Judge failures on unanswerable qs traced to mistral-large-4 reasoning hitting max_tokens=2048 (finish_reason=length, content=None); judge now uses NIM_MIN_TOKENS=8192 (prompt unchanged); relaunched judge-only chains.
