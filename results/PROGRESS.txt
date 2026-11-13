@@ -23,3 +23,5 @@
 2026-11-03 00:28 IST: v3 generation finished for naive (67/67 answers).
 2026-11-03 00:32 IST: v3 generation finished for graphrag (67/67 answers).
 2026-11-03 01:26 IST: v3 generation finished for crag (67/67 answers).
+2026-11-03 01:49 IST: v3 chains died and the box lost .venv; recreating venv, then relaunching (resumable).
+2026-11-03 14:10 IST: .venv recreated (python3.13, CPU torch, requirements.txt + de_core_news_sm); relaunching v3 chains for all 5 pipelines (resumable; crag2 generation 52/67, judging pending for all).
