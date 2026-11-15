@@ -32,3 +32,4 @@
 2026-11-03 14:41 IST: v3 judge finished for crag (67 parsed verdicts).
 2026-11-03 14:45 IST: v3 judge finished for graphrag (67 parsed verdicts).
 2026-11-03 15:42 IST: v3 judge finished for crag2 (66 parsed verdicts).
+2026-11-03 16:21 IST: One retry of the missing crag2 v3 verdict (un_08) timed out after 15 min; crag2 stays at 66 judged. Ran scripts/summarize_v3.py; added 'Phase 3: hard eval set (v3)' section to RESULTS.md. Phase 3 complete.

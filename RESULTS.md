@@ -154,3 +154,222 @@ p95 end-to-end time: naive 29 s, contextual 19 s, crag 234 s, crag2 334 s, graph
 - Free-tier API latency makes the timing numbers unrepresentative.
 - CRAG and GraphRAG are simplified: no web search in CRAG, and NER co-occurrence in GraphRAG with summaries from the phase-1 0.5B model. The corpus is small and reduced (about 300 chunks), and contextual chunk contexts came from qwen2.5:0.5b.
 - Cut for time: judge repeats 2 and 3 (so no variance), and judging crag, crag2 and graphrag on the original 48.
+
+
+## Phase 3: hard eval set (v3)
+Run 2026-11-03 (IST). Same corpus and indexes as phases 1–2 (229 chunks). Generator: `nvidia/nemotron-3-ultra-550b-a55b` (also the CRAG grader/rewriter). Judge: `mistralai/mistral-large-4-1t-a52b`, one pass (trial 0), temperature 0.3, seed 1000, same RAGAS-style judge prompt as phase 2 (not the ragas library); for v3 the judge's token budget was raised to 8,192 because its reasoning hit the 2,048 limit on some unanswerable questions (prompt unchanged). Free NVIDIA NIM tier.
+
+**Question set:** `data/questions_v3.json`, 67 agent-written German questions, frozen before any v3 run (sha256 `ae7e5b3e…`, `data/questions_v3.sha256`; built by `data/build_questions_v3.py`, which asserts every evidence string is a verbatim substring of the corpus). Per type: multihop2 10, multihop3 8, comparison 10, aggregation 10, negation 9, paraphrase 10, unanswerable 10 (57 answerable).
+
+**Coverage:** all 5 pipelines generated 67/67 answers. Parsed judge verdicts: naive 67, contextual 67, crag 67, graphrag 67, **crag2 66**. The missing crag2 verdict is `un_08` (unanswerable): the judge call failed with a connection error, and one more retry on 2026-11-03 at 16:05 IST timed out after 15 minutes without a verdict. It is **excluded** from crag2's judged numbers, not imputed. (For reference only: crag2's answer to un_08 was "Ich weiß es nicht.", which counts as an abstention in the string-match row below.)
+
+All numbers come from `results/nim_v3/summary.md` / `summary.json`, produced by `scripts/summarize_v3.py`. Cells show mean [95% bootstrap CI, 1,000 resamples, seed 42] and n.
+
+### Judge accuracy by question type (abstention-aware: unanswerable counts as correct only if the system abstained)
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 0.40 [0.10–0.70] n=10 | 0.80 [0.50–1.00] n=10 | 0.30 [0.00–0.60] n=10 | 0.30 [0.00–0.60] n=10 | 0.20 [0.00–0.50] n=10 |
+| multihop3 | 0.50 [0.12–0.88] n=8 | 0.38 [0.12–0.75] n=8 | 0.38 [0.00–0.75] n=8 | 0.38 [0.00–0.75] n=8 | 0.25 [0.00–0.62] n=8 |
+| comparison | 0.80 [0.60–1.00] n=10 | 0.60 [0.30–0.90] n=10 | 0.90 [0.70–1.00] n=10 | 0.70 [0.40–1.00] n=10 | 0.70 [0.40–0.90] n=10 |
+| aggregation | 0.90 [0.70–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.60 [0.30–0.90] n=10 | 0.60 [0.30–0.90] n=10 | 0.60 [0.30–0.90] n=10 |
+| negation | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 0.78 [0.44–1.00] n=9 | 0.89 [0.67–1.00] n=9 | 1.00 [1.00–1.00] n=9 |
+| paraphrase | 0.90 [0.70–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.80 [0.50–1.00] n=10 | 0.70 [0.40–1.00] n=10 |
+| unanswerable | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=10 |
+| ANSWERABLE | 0.75 [0.63–0.86] n=57 | 0.81 [0.70–0.89] n=57 | 0.67 [0.54–0.79] n=57 | 0.61 [0.49–0.74] n=57 | 0.58 [0.44–0.70] n=57 |
+| ALL | 0.79 [0.70–0.88] n=67 | 0.84 [0.75–0.93] n=67 | 0.72 [0.61–0.82] n=67 | 0.67 [0.55–0.77] n=66 | 0.64 [0.52–0.76] n=67 |
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 0.40 [0.10–0.70] n=10 | 0.70 [0.40–1.00] n=10 | 0.40 [0.10–0.70] n=10 | 0.50 [0.20–0.80] n=10 | 0.10 [0.00–0.30] n=10 |
+| multihop3 | 0.12 [0.00–0.38] n=8 | 0.12 [0.00–0.38] n=8 | 0.12 [0.00–0.38] n=8 | 0.25 [0.00–0.50] n=8 | 0.12 [0.00–0.38] n=8 |
+| comparison | 0.70 [0.40–0.90] n=10 | 0.60 [0.30–0.90] n=10 | 0.70 [0.40–0.90] n=10 | 0.70 [0.40–0.90] n=10 | 0.70 [0.40–0.90] n=10 |
+| aggregation | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.70 [0.40–1.00] n=10 |
+| negation | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 |
+| paraphrase | 0.90 [0.70–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.70 [0.40–1.00] n=10 |
+| unanswerable | – | – | – | – | – |
+| ANSWERABLE | 0.70 [0.58–0.82] n=57 | 0.75 [0.63–0.86] n=57 | 0.72 [0.60–0.82] n=57 | 0.75 [0.65–0.86] n=57 | 0.56 [0.44–0.68] n=57 |
+| ALL | 0.70 [0.58–0.82] n=57 | 0.75 [0.63–0.86] n=57 | 0.72 [0.60–0.82] n=57 | 0.75 [0.65–0.86] n=57 | 0.56 [0.44–0.68] n=57 |
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| multihop3 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 0.88 [0.62–1.00] n=8 |
+| comparison | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.90 [0.70–1.00] n=10 | 0.90 [0.70–1.00] n=10 |
+| aggregation | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.80 [0.50–1.00] n=10 |
+| negation | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 |
+| paraphrase | 0.90 [0.70–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.70 [0.40–1.00] n=10 |
+| unanswerable | – | – | – | – | – |
+| ANSWERABLE | 0.98 [0.95–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 0.98 [0.95–1.00] n=57 | 0.88 [0.79–0.95] n=57 |
+| ALL | 0.98 [0.95–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 0.98 [0.95–1.00] n=57 | 0.88 [0.79–0.95] n=57 |
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| multihop3 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 |
+| comparison | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| aggregation | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| negation | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 |
+| paraphrase | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| unanswerable | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=10 |
+| ANSWERABLE | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 |
+| ALL | 1.00 [1.00–1.00] n=67 | 1.00 [1.00–1.00] n=67 | 1.00 [1.00–1.00] n=67 | 1.00 [1.00–1.00] n=66 | 1.00 [1.00–1.00] n=67 |
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 0.60 [0.30–0.90] n=10 | 0.20 [0.00–0.50] n=10 | 0.70 [0.40–1.00] n=10 | 0.70 [0.40–1.00] n=10 | 0.80 [0.50–1.00] n=10 |
+| multihop3 | 0.50 [0.12–0.88] n=8 | 0.62 [0.25–0.88] n=8 | 0.62 [0.25–1.00] n=8 | 0.62 [0.25–1.00] n=8 | 0.75 [0.38–1.00] n=8 |
+| comparison | 0.20 [0.00–0.40] n=10 | 0.40 [0.10–0.70] n=10 | 0.10 [0.00–0.30] n=10 | 0.30 [0.00–0.60] n=10 | 0.30 [0.10–0.60] n=10 |
+| aggregation | 0.00 [0.00–0.00] n=10 | 0.00 [0.00–0.00] n=10 | 0.20 [0.00–0.50] n=10 | 0.20 [0.00–0.50] n=10 | 0.20 [0.00–0.50] n=10 |
+| negation | 0.00 [0.00–0.00] n=9 | 0.00 [0.00–0.00] n=9 | 0.22 [0.00–0.56] n=9 | 0.11 [0.00–0.33] n=9 | 0.00 [0.00–0.00] n=9 |
+| paraphrase | 0.10 [0.00–0.30] n=10 | 0.00 [0.00–0.00] n=10 | 0.00 [0.00–0.00] n=10 | 0.20 [0.00–0.50] n=10 | 0.30 [0.00–0.60] n=10 |
+| unanswerable | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| ANSWERABLE | 0.23 [0.14–0.33] n=57 | 0.19 [0.11–0.30] n=57 | 0.30 [0.19–0.42] n=57 | 0.35 [0.23–0.47] n=57 | 0.39 [0.26–0.51] n=57 |
+| ALL | 0.34 [0.24–0.46] n=67 | 0.31 [0.21–0.42] n=67 | 0.40 [0.28–0.51] n=67 | 0.45 [0.33–0.57] n=67 | 0.48 [0.36–0.60] n=67 |
+| pipeline | generated | judged | rewrites | CRAG fallback (no relevant) | 'weiß nicht' answers | GraphRAG global route |
+|---|---|---|---|---|---|---|
+| naive | 67 | 67 | 0 | 0 | 23 | 0 |
+| contextual | 67 | 67 | 0 | 0 | 21 | 0 |
+| crag | 67 | 67 | 20 | 15 | 27 | 0 |
+| crag2 | 67 | 66 | 35 | 17 | 30 | 0 |
+| graphrag | 67 | 67 | 0 | 0 | 32 | 10 |
+| pipeline | acc | diff vs naive [95% CI] |
+|---|---|---|
+| naive | 0.788 | +0.000 [+0.000, +0.000] |
+| contextual | 0.833 | +0.045 [-0.061, +0.152] |
+| crag | 0.712 | -0.076 [-0.167, +0.015] |
+| crag2 | 0.667 | -0.121 [-0.227, -0.030] |
+| graphrag | 0.636 | -0.152 [-0.242, -0.076] |
+
+### R@5 all-gold (every gold hop in the top 5 retrieved chunks; deterministic, answerable questions only)
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 0.40 [0.10–0.70] n=10 | 0.70 [0.40–1.00] n=10 | 0.40 [0.10–0.70] n=10 | 0.50 [0.20–0.80] n=10 | 0.10 [0.00–0.30] n=10 |
+| multihop3 | 0.12 [0.00–0.38] n=8 | 0.12 [0.00–0.38] n=8 | 0.12 [0.00–0.38] n=8 | 0.25 [0.00–0.50] n=8 | 0.12 [0.00–0.38] n=8 |
+| comparison | 0.70 [0.40–0.90] n=10 | 0.60 [0.30–0.90] n=10 | 0.70 [0.40–0.90] n=10 | 0.70 [0.40–0.90] n=10 | 0.70 [0.40–0.90] n=10 |
+| aggregation | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.70 [0.40–1.00] n=10 |
+| negation | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 |
+| paraphrase | 0.90 [0.70–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.70 [0.40–1.00] n=10 |
+| unanswerable | – | – | – | – | – |
+| ANSWERABLE | 0.70 [0.58–0.82] n=57 | 0.75 [0.63–0.86] n=57 | 0.72 [0.60–0.82] n=57 | 0.75 [0.65–0.86] n=57 | 0.56 [0.44–0.68] n=57 |
+| ALL | 0.70 [0.58–0.82] n=57 | 0.75 [0.63–0.86] n=57 | 0.72 [0.60–0.82] n=57 | 0.75 [0.65–0.86] n=57 | 0.56 [0.44–0.68] n=57 |
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| multihop3 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 0.88 [0.62–1.00] n=8 |
+| comparison | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.90 [0.70–1.00] n=10 | 0.90 [0.70–1.00] n=10 |
+| aggregation | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.80 [0.50–1.00] n=10 |
+| negation | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 |
+| paraphrase | 0.90 [0.70–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 0.70 [0.40–1.00] n=10 |
+| unanswerable | – | – | – | – | – |
+| ANSWERABLE | 0.98 [0.95–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 0.98 [0.95–1.00] n=57 | 0.88 [0.79–0.95] n=57 |
+| ALL | 0.98 [0.95–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 0.98 [0.95–1.00] n=57 | 0.88 [0.79–0.95] n=57 |
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| multihop3 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 | 1.00 [1.00–1.00] n=8 |
+| comparison | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| aggregation | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| negation | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=9 |
+| paraphrase | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| unanswerable | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=9 | 1.00 [1.00–1.00] n=10 |
+| ANSWERABLE | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 | 1.00 [1.00–1.00] n=57 |
+| ALL | 1.00 [1.00–1.00] n=67 | 1.00 [1.00–1.00] n=67 | 1.00 [1.00–1.00] n=67 | 1.00 [1.00–1.00] n=66 | 1.00 [1.00–1.00] n=67 |
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 0.60 [0.30–0.90] n=10 | 0.20 [0.00–0.50] n=10 | 0.70 [0.40–1.00] n=10 | 0.70 [0.40–1.00] n=10 | 0.80 [0.50–1.00] n=10 |
+| multihop3 | 0.50 [0.12–0.88] n=8 | 0.62 [0.25–0.88] n=8 | 0.62 [0.25–1.00] n=8 | 0.62 [0.25–1.00] n=8 | 0.75 [0.38–1.00] n=8 |
+| comparison | 0.20 [0.00–0.40] n=10 | 0.40 [0.10–0.70] n=10 | 0.10 [0.00–0.30] n=10 | 0.30 [0.00–0.60] n=10 | 0.30 [0.10–0.60] n=10 |
+| aggregation | 0.00 [0.00–0.00] n=10 | 0.00 [0.00–0.00] n=10 | 0.20 [0.00–0.50] n=10 | 0.20 [0.00–0.50] n=10 | 0.20 [0.00–0.50] n=10 |
+| negation | 0.00 [0.00–0.00] n=9 | 0.00 [0.00–0.00] n=9 | 0.22 [0.00–0.56] n=9 | 0.11 [0.00–0.33] n=9 | 0.00 [0.00–0.00] n=9 |
+| paraphrase | 0.10 [0.00–0.30] n=10 | 0.00 [0.00–0.00] n=10 | 0.00 [0.00–0.00] n=10 | 0.20 [0.00–0.50] n=10 | 0.30 [0.00–0.60] n=10 |
+| unanswerable | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| ANSWERABLE | 0.23 [0.14–0.33] n=57 | 0.19 [0.11–0.30] n=57 | 0.30 [0.19–0.42] n=57 | 0.35 [0.23–0.47] n=57 | 0.39 [0.26–0.51] n=57 |
+| ALL | 0.34 [0.24–0.46] n=67 | 0.31 [0.21–0.42] n=67 | 0.40 [0.28–0.51] n=67 | 0.45 [0.33–0.57] n=67 | 0.48 [0.36–0.60] n=67 |
+| pipeline | generated | judged | rewrites | CRAG fallback (no relevant) | 'weiß nicht' answers | GraphRAG global route |
+|---|---|---|---|---|---|---|
+| naive | 67 | 67 | 0 | 0 | 23 | 0 |
+| contextual | 67 | 67 | 0 | 0 | 21 | 0 |
+| crag | 67 | 67 | 20 | 15 | 27 | 0 |
+| crag2 | 67 | 66 | 35 | 17 | 30 | 0 |
+| graphrag | 67 | 67 | 0 | 0 | 32 | 10 |
+| pipeline | acc | diff vs naive [95% CI] |
+|---|---|---|
+| naive | 0.788 | +0.000 [+0.000, +0.000] |
+| contextual | 0.833 | +0.045 [-0.061, +0.152] |
+| crag | 0.712 | -0.076 [-0.167, +0.015] |
+| crag2 | 0.667 | -0.121 [-0.227, -0.030] |
+| graphrag | 0.636 | -0.152 [-0.242, -0.076] |
+
+### Abstention rate ("weiß es nicht"-style string match, deterministic)
+| type | naive | contextual | crag | crag2 | graphrag |
+|---|---|---|---|---|---|
+| multihop2 | 0.60 [0.30–0.90] n=10 | 0.20 [0.00–0.50] n=10 | 0.70 [0.40–1.00] n=10 | 0.70 [0.40–1.00] n=10 | 0.80 [0.50–1.00] n=10 |
+| multihop3 | 0.50 [0.12–0.88] n=8 | 0.62 [0.25–0.88] n=8 | 0.62 [0.25–1.00] n=8 | 0.62 [0.25–1.00] n=8 | 0.75 [0.38–1.00] n=8 |
+| comparison | 0.20 [0.00–0.40] n=10 | 0.40 [0.10–0.70] n=10 | 0.10 [0.00–0.30] n=10 | 0.30 [0.00–0.60] n=10 | 0.30 [0.10–0.60] n=10 |
+| aggregation | 0.00 [0.00–0.00] n=10 | 0.00 [0.00–0.00] n=10 | 0.20 [0.00–0.50] n=10 | 0.20 [0.00–0.50] n=10 | 0.20 [0.00–0.50] n=10 |
+| negation | 0.00 [0.00–0.00] n=9 | 0.00 [0.00–0.00] n=9 | 0.22 [0.00–0.56] n=9 | 0.11 [0.00–0.33] n=9 | 0.00 [0.00–0.00] n=9 |
+| paraphrase | 0.10 [0.00–0.30] n=10 | 0.00 [0.00–0.00] n=10 | 0.00 [0.00–0.00] n=10 | 0.20 [0.00–0.50] n=10 | 0.30 [0.00–0.60] n=10 |
+| unanswerable | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 | 1.00 [1.00–1.00] n=10 |
+| ANSWERABLE | 0.23 [0.14–0.33] n=57 | 0.19 [0.11–0.30] n=57 | 0.30 [0.19–0.42] n=57 | 0.35 [0.23–0.47] n=57 | 0.39 [0.26–0.51] n=57 |
+| ALL | 0.34 [0.24–0.46] n=67 | 0.31 [0.21–0.42] n=67 | 0.40 [0.28–0.51] n=67 | 0.45 [0.33–0.57] n=67 | 0.48 [0.36–0.60] n=67 |
+| pipeline | generated | judged | rewrites | CRAG fallback (no relevant) | 'weiß nicht' answers | GraphRAG global route |
+|---|---|---|---|---|---|---|
+| naive | 67 | 67 | 0 | 0 | 23 | 0 |
+| contextual | 67 | 67 | 0 | 0 | 21 | 0 |
+| crag | 67 | 67 | 20 | 15 | 27 | 0 |
+| crag2 | 67 | 66 | 35 | 17 | 30 | 0 |
+| graphrag | 67 | 67 | 0 | 0 | 32 | 10 |
+| pipeline | acc | diff vs naive [95% CI] |
+|---|---|---|
+| naive | 0.788 | +0.000 [+0.000, +0.000] |
+| contextual | 0.833 | +0.045 [-0.061, +0.152] |
+| crag | 0.712 | -0.076 [-0.167, +0.015] |
+| crag2 | 0.667 | -0.121 [-0.227, -0.030] |
+| graphrag | 0.636 | -0.152 [-0.242, -0.076] |
+
+### Paired judge accuracy vs naive (the 66 questions judged for all 5 pipelines; paired bootstrap, 1,000 resamples, seed 42)
+| pipeline | acc | diff vs naive [95% CI] |
+|---|---|---|
+| naive | 0.788 | +0.000 [+0.000, +0.000] |
+| contextual | 0.833 | +0.045 [-0.061, +0.152] |
+| crag | 0.712 | -0.076 [-0.167, +0.015] |
+| crag2 | 0.667 | -0.121 [-0.227, -0.030] |
+| graphrag | 0.636 | -0.152 [-0.242, -0.076] |
+
+### CRAG / GraphRAG triggers (67 questions)
+| pipeline | generated | judged | rewrites | CRAG fallback (no relevant) | 'weiß nicht' answers | GraphRAG global route |
+|---|---|---|---|---|---|---|
+| naive | 67 | 67 | 0 | 0 | 23 | 0 |
+| contextual | 67 | 67 | 0 | 0 | 21 | 0 |
+| crag | 67 | 67 | 20 | 15 | 27 | 0 |
+| crag2 | 67 | 66 | 35 | 17 | 30 | 0 |
+| graphrag | 67 | 67 | 0 | 0 | 32 | 10 |
+| pipeline | acc | diff vs naive [95% CI] |
+|---|---|---|
+| naive | 0.788 | +0.000 [+0.000, +0.000] |
+| contextual | 0.833 | +0.045 [-0.061, +0.152] |
+| crag | 0.712 | -0.076 [-0.167, +0.015] |
+| crag2 | 0.667 | -0.121 [-0.227, -0.030] |
+| graphrag | 0.636 | -0.152 [-0.242, -0.076] |
+
+### Main findings (v3)
+- **Naive RAG still does well.** Overall judge accuracy: contextual 0.84, naive 0.79, crag 0.72, crag2 0.67, graphrag 0.64. Contextual is +0.045 over naive (paired CI −0.061 to +0.152, not significant). crag (−0.076, CI −0.167 to +0.015) is not significantly worse than naive; crag2 (−0.121, CI −0.227 to −0.030) and graphrag (−0.152, CI −0.242 to −0.076) are significantly worse on the paired comparison.
+- **Multi-hop is the hard part for every pipeline.** On multihop3, every pipeline gets 0.25–0.50 judge accuracy, and R@5 all-gold is 0.12–0.25. On multihop2, contextual is clearly best (0.80 accuracy, 0.70 R@5 all-gold vs naive 0.40 / 0.40); all n are only 8–10, so the CIs are wide.
+- **CRAG's corrective loop does not convert into better answers.** crag2 has the best R@5 all-gold on answerable questions (0.75, tied with contextual), but it rewrote 35/67 questions and abstained on 0.35 of answerable questions (naive 0.23). Its extra abstentions cost more accuracy than its retrieval gains bring.
+- **All pipelines abstained on all 10 unanswerable questions** (judge accuracy 1.00; crag2 n=9 judged), so the unanswerable type does not separate the pipelines.
+- **GraphRAG is weakest again:** lowest R@5 all-gold on answerable questions (0.56) and the highest abstention rate on answerable questions (0.39).
+- Faithfulness was 1.00 for every pipeline and type (as in phase 2), so it does not discriminate between pipelines.
+
+### Reproduce (v3)
+```bash
+export NVIDIA_API_KEY=...                             # free NVIDIA NIM key (build.nvidia.com)
+for p in naive contextual crag crag2 graphrag; do bash scripts/v3_pipeline_nim.sh $p; done   # generation + 1-pass judge (resumable)
+bash scripts/v3_judge_only.sh <pipeline>               # re-run/resume judging only
+.venv/bin/python scripts/summarize_v3.py               # -> results/nim_v3/summary.md + summary.json
+```
+Raw files: `results/nim_v3/e2e_<pipeline>.jsonl` (answers, ranked chunks, CRAG/GraphRAG trace) and `results/nim_v3/judge_<pipeline>.jsonl` (verdicts; failed attempts are kept with `parsed: false`).
+
+### Limitations (v3)
+- Small n per type (8–10), so most per-type CIs overlap; read per-type differences as indicative only. Only the paired overall comparison has reasonably tight CIs.
+- The questions were written by the agent (an LLM) after reading the corpus, so they may carry phrasing bias even though the evidence was verified verbatim.
+- One judge pass from a single judge model: no judge-variance estimate. The judge is lenient on faithfulness (1.00 everywhere). Judge accuracy was not cross-checked against answer keys for v3.
+- One crag2 verdict (un_08) is missing (see above).
+- CRAG has no web search, and GraphRAG uses an spaCy NER co-occurrence graph, not an LLM-extracted one. The corpus is small (229 chunks, 28 articles).
+- Abstention detection is a string match on a fixed list of German phrases.
+- Free-tier API: no latency claims are made for v3.
