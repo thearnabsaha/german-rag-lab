@@ -30,3 +30,4 @@
 2026-11-03 14:34 IST: v3 judge finished for contextual (67 parsed verdicts).
 2026-11-03 14:40 IST: v3 judge finished for naive (67 parsed verdicts).
 2026-11-03 14:41 IST: v3 judge finished for crag (67 parsed verdicts).
+2026-11-03 14:45 IST: v3 judge finished for graphrag (67 parsed verdicts).
